@@ -1,0 +1,116 @@
+# AGENTS.md — نيل، حزمة مهارات يوتيوب بالعربي
+
+> اقرأ الملف ده الأول. ده نقطة الدخول لأي وكيل.
+> الحزمة ملفات Markdown وأوامر بايثون عادية، فأي وكيل ذكاء اصطناعي يقدر يشتغل بيها: Claude Code،
+> Codex، Cursor، Gemini، Copilot، Instinct، أو أي وكيل تاني بقى أو لسه هيطلع.
+
+---
+
+## ١. إيه دي؟
+
+حزمة بتشغّل قناة يوتيوب من أول الفكرة لآخر رد على كومنت: أفكار، هوكات، سكريبت، ستوري بورد، عنوان
+وصورة مصغرة، قرارات مونتاج، شورتس، إعادة استخدام المحتوى، فحص المعلومات، وصف ووسوم، ردود، خطة
+أسبوع، وتدقيق للقناة كلها.
+
+**لمين:** أي صانع محتوى عربي — علم، تاريخ، طبخ، رياضة، فلوس، دين، تعليم، سفر، أي مجال. الحزمة مش
+متظبطة على قناة واحدة ولا على أسلوب واحد؛ أسلوب صاحب القناة بيتكتب في `profile/voice.md` في أول
+استخدام.
+
+**اللغات:** عربي (عامية مصرية + فصحى مبسطة) وإنجليزي. الافتراضي عربي، والإنجليزي لما صاحب القناة
+يطلبه أو لما يكون المخرج إنجليزي أصلًا.
+
+---
+
+## ٢. القواعد السبع اللي مش قابلة للنقاش
+
+1. **الإعداد الأول.** اقرأ `profile/voice.md`. لو فيه `{{` أو `TODO` أو `(مسودة)`، الملف لسه مش
+   متظبط: امشي على `skills/yt-setup/SKILL.md` واسأل صاحب القناة أسئلته قبل أي شغل كتابة. متخمّنش
+   صوته، ولو استنتجت حاجة قول إنك استنتجتها.
+2. **مفيش اختلاق.** ممنوع رقم أو نتيجة أو مصدر أو اقتباس مش موجود. الجملة اللي محتاجة رقم ومفيش
+   رقم: تتكتب من غيره، أو تسأل عليه. «تقريبًا» مش تصريح لتأليف رقم.
+3. **افحص قبل التسليم.** أي سكريبت فيه رقم أو ادعاء علمي أو تاريخي بيتعدّى على
+   `skills/yt-factcheck/SKILL.md` قبل ما يتسلّم.
+4. **مفيش نشر.** الحزمة بتكتب بس. الرفع والجدولة والنشر بيد صاحب القناة.
+5. **مفيش نت من الأدوات.** كل السكربتات بتشتغل على ملفات محلية، بتقرأ نص وبتطبع نص. مفيش `eval` ولا
+   `exec` ولا `subprocess`.
+6. **اللغة طبيعية.** عامية زي ما الناس بتتكلم، مش فصحى مدرسية ولا ترجمة حرفية من الإنجليزي. الفصحى
+   مكانها العنوان والوصف والمصطلح العلمي الدقيق.
+7. **آخر سطر في كل تشغيل سؤال واحد:** «ننزله ولا نعدل؟» — بالإنجليزي: "Ship it, or change it?"
+
+---
+
+## ٣. المهارات (١٧) — امتى تستخدم إيه
+
+| الملف | تستخدمه امتى | الأمر |
+| --- | --- | --- |
+| `skills/yt-setup/SKILL.md` | أول مرة، أو الصوت مش مظبوط | `python3 tools/setup.py` |
+| `skills/yt-ideas/SKILL.md` | محتاج أفكار فيديوهات أو شورتس | `python3 tools/hookgen.py` |
+| `skills/yt-hooks/SKILL.md` | عايز هوك، أو هوكك ضعيف | `python3 tools/hookscore.py` |
+| `skills/yt-script/SKILL.md` | عندك فكرة وعايز سكريبت | `python3 tools/hookscore.py` |
+| `skills/yt-storyboard/SKILL.md` | عندك سكريبت وعايز خطة تصوير وموشن | `python3 tools/storyboard.py` |
+| `skills/yt-package/SKILL.md` | عايز عنوان وصورة مصغرة، أو الـ CTR واطي | `python3 tools/title.py` |
+| `skills/yt-edit/SKILL.md` | ترانسكريبت وعايز قائمة قطع | `python3 tools/deadair.py` |
+| `skills/yt-chapters/SKILL.md` | عايز شابترز تظهر فعلًا | `python3 tools/chapters.py` |
+| `skills/yt-shorts/SKILL.md` | عايز شورتس من فيديو طويل | `python3 tools/hookscore.py` |
+| `skills/yt-remix/SKILL.md` | فيديو خلص وعايز بوست وثريد وشورتس | `python3 tools/social.py` |
+| `skills/yt-factcheck/SKILL.md` | قبل النشر: الأرقام والادعاءات | `python3 tools/claims.py` |
+| `skills/yt-retention/SKILL.md` | ناس بتسيب الفيديو وعايز تعرف فين | `python3 tools/retention.py` |
+| `skills/yt-seo/SKILL.md` | الوصف والوسوم والبحث | — |
+| `skills/yt-comment/SKILL.md` | الكومنتات محتاجة ترتيب وردود | — |
+| `skills/yt-plan/SKILL.md` | خطة أسبوع أو شهر | — |
+| `skills/yt-viral/SKILL.md` | إيه اللي شغال في المجال | `python3 tools/swipe.py` |
+| `skills/yt-audit/SKILL.md` | تدقيق القناة كلها، وإصلاح واحد | `python3 tools/title.py` + `hookscore.py` |
+
+---
+
+## ٤. الأدوات (١٢) — كلها بايثون عادي، من غير أي مكتبة خارجية
+
+```bash
+python3 tools/setup.py                              # الإعداد: ٧ أسئلة ← profile/voice.md
+python3 tools/setup.py --check                      # الملف ناقص ولا كامل
+python3 tools/hookgen.py --topic "..." --fact "..."  # هوكات من قوالب عربية
+python3 tools/hookscore.py hooks.txt                # ترتيب الهوكات
+python3 tools/hookscore.py --hook "هوك واحد"
+python3 tools/title.py --title "..." --thumb "..."
+python3 tools/storyboard.py script.md --wpm 125     # سكريبت ← ستوري بورد
+python3 tools/claims.py script.md                   # استخراج الادعاءات اللي تتفحص
+python3 tools/social.py post.txt --platform x       # طول البوست والثريد
+python3 tools/deadair.py transcript.srt --floor 0.45
+python3 tools/chapters.py transcript.srt --target 8
+python3 tools/retention.py retention.csv --transcript transcript.srt
+python3 tools/swipe.py collected.json --min 2.0
+python3 tools/verify.py                             # التحقق من SHA256SUMS
+```
+
+كل الأوامر بتتشاف من **جذر الحزمة** (المجلد اللي فيه الملف ده). مفيش مسار مطلق ولا `~`.
+
+الأدوات بتفهم العربي: بتشيل التشكيل، بتوحّد الهمزات (أ إ آ ← ا) والياء (ى ← ي) والتاء المربوطة
+(ة ← ه)، بتقرأ الأرقام العربية (٠١٢٣)، وبتعرف كلمات الحشو المصرية.
+
+---
+
+## ٥. إزاي تستخدمها مع وكيلك
+
+- **Claude Code:** بيقرأ `CLAUDE.md` تلقائيًا، والملف ده بيحوّله على `AGENTS.md`.
+- **Codex / Cursor / Jules / غيرهم:** بيقروا `AGENTS.md` من جذر المشروع.
+- **Gemini CLI:** بيقرأ `GEMINI.md`، والملف ده بيحوّل على `AGENTS.md`.
+- **أي واجهة شات عادية:** الزق محتوى `AGENTS.md` + ملف المهارة اللي عايزها في أول الرسالة، وقول
+  للوكيل يشتغل على `profile/voice.md`. هتخسر السكربتات، والباقي شغال.
+
+---
+
+## ٦. الشكل اللي بيرجع للصاحب
+
+كل مخرج بيتسلّم كبلوك جاهز للنسخ، وفوقه سطر واحد بيقول استخدمت أنهي فورمة/أداة وليه، وتحته سؤال
+«ننزله ولا نعدل؟». مفيش مخرج من غير السؤال ده.
+
+---
+
+## English (same rules, short)
+
+A plain-Markdown YouTube skills pack for Arabic-speaking creators, any niche. Any AI agent can run
+it: read `AGENTS.md`, run the setup skill once to fill `profile/voice.md`, then the one
+`skills/yt-*/SKILL.md` you need. Twelve stdlib-only Python tools live in `tools/`; run them from the
+pack root. Nothing here publishes, nothing calls the network, nothing invents a number. Every
+writing skill reads `profile/voice.md` first and fact-checks numbers before delivery. Default output
+language is Arabic; English when asked. Every run ends with: **Ship it, or change it?**

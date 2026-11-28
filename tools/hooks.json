@@ -1,0 +1,504 @@
+{
+ "version": "2.0-ar",
+ "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
+ "note_ar": "٢١ فورمة هوك. الهوك هو أول ١٥ ثانية، وبيلعب تلات أدوار: يأكد الوعد اللي العنوان قاله، يفتح سؤال المشاهد مش قادر يقفله، ويثبت إن المكافأة موجودة. الهوك اللي بيعمل التالت بس هو ملخص، وده اللي بيسرّب. كل فورمة هنا معاها شكلها، مثال إنجليزي ومثال عربي، طريقة فشلها، وأنماط الأداة بتتعرف بيها على الكلام.",
+ "rules": [
+  "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
+  "One idea. A hook carrying two promises keeps neither.",
+  "Specific beats big. '400 to 200,000 in seven months' outperforms 'massive growth'.",
+  "Show the artifact inside 20 seconds if you promised one.",
+  "Never open with who you are. The subscribe pitch has not been earned yet."
+ ],
+ "rules_ar": [
+  "أكّد العنوان في أول جملة. الهوك اللي بيتجاهل عنوانه هو سبب خروج الناس عند ٠:٠٨.",
+  "فكرة واحدة. الهوك اللي شايل وعدين مش بينفّذ ولا واحد.",
+  "المحدد بيكسب الضخم: «من ٤٠٠ لـ٢٠٠ ألف في سبع شهور» أقوى من «نمو ضخم».",
+  "لو وعدت بحاجة، ورّيها في أول ٢٠ ثانية.",
+  "عمرك ما تبدأ بأنك مين. طلب الاشتراك لسه مش مستحق."
+ ],
+ "hooks": [
+  {
+   "id": "the-statistic",
+   "name": "The Statistic",
+   "shape": "A number the viewer did not know, stated flat, then the consequence.",
+   "example": "97% of the people who start a channel quit before video 30. Here is what the other 3% do differently.",
+   "fails_when": "Dies if the number is vague or unverifiable. Say the source out loud.",
+   "match": [
+    "\\b\\d+(\\.\\d+)?\\s?%",
+    "\\b\\d+ (out of|in) \\d+\\b",
+    "\\b\\d{2,}(,\\d{3})+\\b"
+   ],
+   "name_ar": "الإحصائية",
+   "example_ar": "٩٧٪ من الناس اللي بتبدأ قناة بتسيبها قبل الفيديو التلاتين. الـ٣٪ الباقيين بيعملوا حاجة واحدة مختلفة.",
+   "match_ar": [
+    "\\d+\\s?%",
+    "\\d+ (من|في) \\d+",
+    "(مليون|الف|مليار) (شخص|ناس|مشاهد|سنه|طن|كيلو)",
+    "واحد من كل"
+   ]
+  },
+  {
+   "id": "someone-elses-result",
+   "name": "Someone Else's Result",
+   "shape": "A named person's outcome, then the mechanism.",
+   "example": "This channel went from 400 subscribers to 200,000 in seven months on one format. I mapped it.",
+   "fails_when": "Do not invent the number. If you cannot name the channel, use a different formula.",
+   "match": [
+    "\\bthis (channel|guy|creator|account)\\b",
+    "\\bwent from .* to\\b",
+    "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
+   ],
+   "name_ar": "نتيجة حد تاني",
+   "example_ar": "القناة دي طلعت من ٤٠٠ مشترك لـ٢٠٠ ألف في سبع شهور بفورمات واحد. فكّكته.",
+   "match_ar": [
+    "(القناه|الشخص|الراجل|الست|العالم|الشركه|اللاعب|الفريق) (دي|ده)",
+    "من .* (الي|لـ|ل) .* في",
+    "في (اسبوع|شهر|سنه|سنين|يوم|تلات شهور|سبع شهور)"
+   ]
+  },
+  {
+   "id": "the-mistake",
+   "name": "The Mistake",
+   "shape": "Name the error the viewer is probably making right now.",
+   "example": "Your first 30 seconds are why nobody finishes your videos. It is not the topic.",
+   "fails_when": "Only works if the mistake is common and the viewer can check it in one second.",
+   "match": [
+    "\\byou('re| are) (probably |still )?(doing|making)\\b",
+    "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
+    "\\bstop (doing )?\\b"
+   ],
+   "name_ar": "الغلطة",
+   "example_ar": "أول ٣٠ ثانية عندك هي سبب إن محدش بيكمّل الفيديوهات. ومش السبب الموضوع.",
+   "match_ar": [
+    "انت (غالبا |لسه )?(بتعمل|بتغلط)",
+    "الغلطه (اللي|اللي انت|اللي كلنا)",
+    "(بطل|متعملش|ماتعملش)"
+   ]
+  },
+  {
+   "id": "contrarian-flip",
+   "name": "Contrarian Flip",
+   "shape": "State the accepted advice, then reject it.",
+   "example": "Everyone says post daily. I posted once a week for a year and tripled the channel.",
+   "fails_when": "Needs evidence in the next 15 seconds or it reads as contrarian for its own sake.",
+   "match": [
+    "\\beveryone (says|thinks|tells you)\\b",
+    "\\bis (actually )?wrong\\b",
+    "\\bnobody (tells|talks about)\\b"
+   ],
+   "name_ar": "العكس",
+   "example_ar": "كل الناس بتقول انزل كل يوم. أنا نزلت مرة في الأسبوع لمدة سنة وتلات أضعاف القناة.",
+   "match_ar": [
+    "الكل (بيقول|بيقلك|فاكر|بينصح)",
+    "(ده|دا) (غلط|مش صح|كلام فاضي)",
+    "محدش (بيقول|بيتكلم|بينصح)",
+    "الحقيقه ان"
+   ]
+  },
+  {
+   "id": "the-reveal",
+   "name": "The Reveal",
+   "shape": "Promise a specific thing will be shown, then show it.",
+   "example": "I am going to show you the exact prompt, on screen, that wrote this video.",
+   "fails_when": "You have to actually show it, early. A reveal at 8:00 is a retention cliff at 1:00.",
+   "match": [
+    "\\bI('m| am) going to show you\\b",
+    "\\bhere('s| is) (the|exactly)\\b",
+    "\\bon screen\\b"
+   ],
+   "name_ar": "الكشف",
+   "example_ar": "هوّريك بالظبط اللي بيحصل جوه جسمك في أول ٣ ثواني من الأزمة القلبية.",
+   "match_ar": [
+    "(هوريك|هريكم|هتشوف|هتشوفي|هنشوف|هنوريك)",
+    "(دي|ده) (بالظبط|الحقيقه|اللي)",
+    "علي الشاشه",
+    "قدامك دلوقتي"
+   ]
+  },
+  {
+   "id": "the-superlative",
+   "name": "The Superlative",
+   "shape": "The single best/worst/fastest of a category.",
+   "example": "This is the fastest way to turn one long video into thirty Shorts.",
+   "fails_when": "Superlatives are cheap. Earn it by naming what it beat.",
+   "match": [
+    "\\bthe (best|worst|fastest|easiest|only)\\b",
+    "\\bnumber one\\b"
+   ],
+   "name_ar": "الأقوى",
+   "example_ar": "أغرب حاجة في جسمك إنه بيعمل حاجة مفيش جهاز في الدنيا يقدر يعملها.",
+   "match_ar": [
+    "(اقوي|اكبر|اصغر|اغرب|اول|اخر|افضل|احسن|اخطر) ",
+    "رقم واحد"
+   ]
+  },
+  {
+   "id": "the-clock",
+   "name": "The Clock",
+   "shape": "Bound the payoff in time.",
+   "example": "In the next six minutes you will have a working title, thumbnail and script for your next video.",
+   "fails_when": "The clock has to be true. Overrun it and the next video's hook is not believed.",
+   "match": [
+    "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
+    "\\bby the end of this video\\b",
+    "\\bunder \\d+\\b"
+   ],
+   "name_ar": "الساعة",
+   "example_ar": "في ٤٥ ثانية هتفهم ليه قلبك بيفكر، واللي بيحصل ده مش مجاز.",
+   "match_ar": [
+    "في (الـ )?\\d+ (ثانيه|ثواني|دقيقه|دقايق|ساعه)",
+    "لحد اخر الفيديو",
+    "في اقل من"
+   ]
+  },
+  {
+   "id": "i-tried-it",
+   "name": "I Tried It",
+   "shape": "First-person experiment with a stated cost.",
+   "example": "I let an AI run my channel for 30 days. I did not touch the uploads.",
+   "fails_when": "Needs a real cost - time, money, risk - or there is no stake.",
+   "match": [
+    "\\bI (tried|spent|tested|let|gave)\\b",
+    "\\bfor \\d+ (days|weeks|months)\\b",
+    "\\bso you don'?t have to\\b"
+   ],
+   "name_ar": "جربتها",
+   "example_ar": "جربت أعيش ٣٠ يوم من غير سكر. اللي حصل في جسمي مفاجأني أنا نفسي.",
+   "match_ar": [
+    "(جربت|عشت|اختبرت|استخدمت)",
+    "لمدة \\d+ (يوم|ايام|شهر|شهور|سنه)",
+    "عشان متعملش زيي"
+   ]
+  },
+  {
+   "id": "the-question",
+   "name": "The Question",
+   "shape": "Ask the exact question the viewer typed into search.",
+   "example": "Why do your videos die at 30 seconds when the topic is fine?",
+   "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
+   "match": [
+    "^(why|how|what|when|should|can|do|does|is)\\b",
+    "\\?\\s*$"
+   ],
+   "name_ar": "السؤال",
+   "example_ar": "ليه قلبك بيفكر؟ العلم لقى إنه فيه ٤٠ ألف خلية عصبية في القلب.",
+   "match_ar": [
+    "^(ليه|ازاي|ايه|امتي|فين|مين|هل|هو|هي|طب)",
+    "\\?\\s*$",
+    "؟\\s*$"
+   ]
+  },
+  {
+   "id": "the-before-after",
+   "name": "Before and After",
+   "shape": "Two states, one cut between them.",
+   "example": "This was my thumbnail. This is my thumbnail now. Same video, four times the click-through.",
+   "fails_when": "Only works with a visual. Do not use it on a talking-head-only video.",
+   "match": [
+    "\\bbefore\\b.*\\bafter\\b",
+    "\\bthis was\\b.*\\bthis is\\b",
+    "\\bused to\\b"
+   ],
+   "name_ar": "قبل وبعد",
+   "example_ar": "قبل ما أعرف الحكاية دي كنت فاكر إن القلب مجرد مضخة. بعدها بقيت أبصله بشكل تاني.",
+   "match_ar": [
+    "قبل .* بعد",
+    "ده كان .* (وده|دلوقتي)",
+    "زمان"
+   ]
+  },
+  {
+   "id": "the-teardown",
+   "name": "The Teardown",
+   "shape": "Take a real thing apart in public.",
+   "example": "I pulled the nine most-viewed AI videos of the month and broke down what the titles share.",
+   "fails_when": "Name what you pulled and how many. A teardown of one example is an anecdote.",
+   "match": [
+    "\\b(broke|break|breaking) (it )?down\\b",
+    "\\bteardown\\b",
+    "\\banalys(ed|ed|is|e)\\b",
+    "\\bI pulled\\b"
+   ],
+   "name_ar": "التفكيك",
+   "example_ar": "هنفكك الحكاية اللي كلنا سمعناها في المدرسة، خطوة بخطوة، ونشوف إيه اللي صح فيها.",
+   "match_ar": [
+    "(نفكك|هفكك|تحليل|بنحلل|نشرح|خطوه بخطوه)"
+   ]
+  },
+  {
+   "id": "the-stack",
+   "name": "The Stack",
+   "shape": "Two named tools combined into one outcome.",
+   "example": "Claude plus your YouTube Studio export gives you next week's upload schedule in one prompt.",
+   "fails_when": "Both tools must be nameable and the outcome must need both.",
+   "match": [
+    "\\b\\w+ (plus|\\+) \\w+\\b",
+    "\\bcombine\\b",
+    "\\btogether\\b"
+   ],
+   "name_ar": "التركيب",
+   "example_ar": "القلب + الدماغ + الهرمونات، مع بعض، هم اللي بيقروا القرار قبل ما تاخده.",
+   "match_ar": [
+    "\\+",
+    "مع بعض",
+    "بنجمع",
+    "(وكمان|وزياده)"
+   ]
+  },
+  {
+   "id": "the-warning",
+   "name": "The Warning",
+   "shape": "A cost the viewer is about to pay.",
+   "example": "Do not upload another video until you check this one setting.",
+   "fails_when": "If the cost is small the hook is a lie. Reserve it.",
+   "match": [
+    "\\bdo not\\b",
+    "\\bdon'?t (upload|post|publish|start)\\b",
+    "\\bbefore you\\b",
+    "\\bstop\\b"
+   ],
+   "name_ar": "التحذير",
+   "example_ar": "خد بالك من العلامة دي في صدرك، قبل ما تعمل أي مجهود. ناس كتير بتفسرها غلط.",
+   "match_ar": [
+    "(متعملش|ماتعملش|خد بالك|خلي بالك)",
+    "قبل ما (تعمل|تبدا|تنشر|تجرب|تاخد)",
+    "(تحذير|خطر|ممنوع)"
+   ]
+  },
+  {
+   "id": "the-list",
+   "name": "The List",
+   "shape": "A counted set, with the count in the first line.",
+   "example": "Seven things I would do differently if I started a channel in 2026.",
+   "fails_when": "The count must be exact and every item must be different in kind.",
+   "match": [
+    "^\\d+ \\w+",
+    "\\b(here are|these are) \\d+\\b"
+   ],
+   "name_ar": "القائمة",
+   "example_ar": "٥ حاجات جسمك بيعملها وإنت نايم، ومحدش فينا بيعرفها.",
+   "match_ar": [
+    "^\\d+ (حاجات|اشياء|خطوات|اسرار|اسباب|طرق)",
+    "(فيه|في) \\d+ (حاجات|اسرار|اسباب|طرق|خطوات)"
+   ]
+  },
+  {
+   "id": "the-receipt",
+   "name": "The Receipt",
+   "shape": "Show the artifact first, explain second.",
+   "example": "This is the analytics page. This video did 40% of the channel's watch time. Here is why.",
+   "fails_when": "Requires a real screenshot. A described receipt is not a receipt.",
+   "match": [
+    "\\bthis is (the|my)\\b",
+    "\\bscreenshot\\b",
+    "\\bproof\\b",
+    "\\breceipts?\\b"
+   ],
+   "name_ar": "الدليل",
+   "example_ar": "دي صورة حقيقية من معمل، واللي فيها بيغيّر كل حاجة فكرنا فيها عن الذاكرة.",
+   "match_ar": [
+    "(دي|ده) (الدليل|الاثبات|الحقيقه|صوره)",
+    "(سكرين شوت|مستند|وثيقه)",
+    "(دليل|اثبات|مصدر)"
+   ]
+  },
+  {
+   "id": "the-insider",
+   "name": "The Insider",
+   "shape": "Information from inside a system.",
+   "example": "YouTube tells you which videos are underperforming. Almost nobody opens the report.",
+   "fails_when": "Do not claim insider access you do not have.",
+   "match": [
+    "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
+    "\\bhidden\\b",
+    "\\bburied\\b"
+   ],
+   "name_ar": "من جوه",
+   "example_ar": "محدش بيتكلم عن الحاجة دي، مع إنها في كل جسم، ومكتوبة في كتب من سنة ١٩٠٧.",
+   "match_ar": [
+    "محدش (بيعرف|يعرف|بيتكلم)",
+    "(اسرار|حاجات) (مخفيه|محدش يعرفها)",
+    "(مدفون|مخفي|مسكوت عنه)"
+   ]
+  },
+  {
+   "id": "the-impossible",
+   "name": "The Impossible Claim",
+   "shape": "State something that sounds untrue, then prove it.",
+   "example": "You can write, title, thumbnail and schedule a week of videos without opening a single editor.",
+   "fails_when": "The proof has to start within 20 seconds or it reads as clickbait.",
+   "match": [
+    "\\bwithout\\b",
+    "\\bnever\\b",
+    "\\bin one\\b",
+    "\\bzero\\b"
+   ],
+   "name_ar": "المستحيل",
+   "example_ar": "من غير أي أجهزة ولا تحاليل، تقدر تعرف ضغطك في دقيقة واحدة.",
+   "match_ar": [
+    "من غير ما",
+    "بدون",
+    "عمرك ما|عمري ما",
+    "في (دقيقه|ثانيه) واحده"
+   ]
+  },
+  {
+   "id": "the-comparison",
+   "name": "The Comparison",
+   "shape": "Two named options, one winner.",
+   "example": "I wrote the same video three ways. One of them held 62% and the other two did not.",
+   "fails_when": "Say the losing option out loud. A comparison with no loser is an advert.",
+   "match": [
+    "\\bvs\\.?\\b",
+    "\\bversus\\b",
+    "\\bwhich (one )?(is|wins)\\b",
+    "\\bsame .* (three|two) ways\\b"
+   ],
+   "name_ar": "المقارنة",
+   "example_ar": "القلب والدماغ: مين بياخد القرار فعلًا؟ الفرق بينهم مش زي ما فاكر.",
+   "match_ar": [
+    "(ضد|مقابل)",
+    "الفرق بين",
+    "(مين|ايهما) (احسن|افضل|اقوي|بياخد)"
+   ]
+  },
+  {
+   "id": "the-origin",
+   "name": "The Origin",
+   "shape": "Where a result actually came from.",
+   "example": "Every video on this channel starts in the same 12-line file. Here it is.",
+   "fails_when": "Works once per channel. It is a reveal about you, and you only have one.",
+   "match": [
+    "\\bevery (video|post) .* starts\\b",
+    "\\bit all (starts|started)\\b",
+    "\\bthe (real )?reason\\b"
+   ],
+   "name_ar": "البداية",
+   "example_ar": "الحكاية كلها بدأت في ١٩٠٧، لما عالم لاحظ حاجة غريبة في قلب أرنب.",
+   "match_ar": [
+    "(الحكايه كلها|كل حاجه) (بدات|ابتدت)",
+    "السبب الحقيقي",
+    "من (البدايه|الاول)"
+   ]
+  },
+  {
+   "id": "the-deadline",
+   "name": "The Deadline",
+   "shape": "Something is changing on a date.",
+   "example": "The old description format stops mattering this month. Here is what replaces it.",
+   "fails_when": "Only use with a real, checkable date. This is the fastest formula to lose trust with.",
+   "match": [
+    "\\b(this|next) (week|month|year)\\b",
+    "\\bis changing\\b",
+    "\\bno longer\\b",
+    "\\bas of\\b"
+   ],
+   "name_ar": "الوقت",
+   "example_ar": "الأسبوع الجاي هيتغير اللي بتعرفه عن النوم، والسبب دراسة نزلت الشهر ده.",
+   "match_ar": [
+    "(الاسبوع|الشهر|السنه) (الجاي|ده|دي)",
+    "(هيتغير|بيتغير|بقى)",
+    "(مبقاش|مش هيفضل)"
+   ]
+  },
+  {
+   "id": "the-direct-address",
+   "name": "The Direct Address",
+   "shape": "Name the exact viewer in the first six words.",
+   "example": "If you have under a thousand subscribers, this is the only video you need this week.",
+   "fails_when": "Narrow beats broad. 'If you make videos' addresses nobody.",
+   "match": [
+    "^if you\\b",
+    "\\bfor (anyone|everyone|people) who\\b",
+    "\\byou specifically\\b"
+   ],
+   "name_ar": "الكلام المباشر",
+   "example_ar": "لو انت بتصحى تعبان كل يوم، الحل مش في القهوة، وده السبب الحقيقي.",
+   "match_ar": [
+    "^لو انت",
+    "(لاي حد|للي|لكل اللي)",
+    "انت بالتحديد"
+   ]
+  }
+ ],
+ "templates_ar": [
+  {
+   "formula": "the-statistic",
+   "tpl": "{fact}. واللي بيصدم مش الرقم، اللي بعده.",
+   "needs": "number"
+  },
+  {
+   "formula": "the-question",
+   "tpl": "ليه {topic}؟ {fact}. والإجابة مش اللي متوقعة."
+  },
+  {
+   "formula": "contrarian-flip",
+   "tpl": "كل اللي قالوه لك عن {topic} ناقص، و{fact}."
+  },
+  {
+   "formula": "the-reveal",
+   "tpl": "هوريك حاجة عن {topic} في أول ٢٠ ثانية: {fact}."
+  },
+  {
+   "formula": "the-clock",
+   "tpl": "في ٤٥ ثانية هتفهم {topic}، و{fact}."
+  },
+  {
+   "formula": "the-mistake",
+   "tpl": "لو لسه فاكر إن {topic} كده، خد بالك: {fact}."
+  },
+  {
+   "formula": "the-superlative",
+   "tpl": "أغرب حاجة في {topic} مش اللي في الصورة: {fact}."
+  },
+  {
+   "formula": "the-warning",
+   "tpl": "خد بالك من {topic}: {fact}."
+  },
+  {
+   "formula": "the-receipt",
+   "tpl": "دي الحقيقة الأول: {fact}. تعالى أوريك منين جت."
+  },
+  {
+   "formula": "the-direct-address",
+   "tpl": "إنت لو بتفكر في {topic} كل يوم، {fact}."
+  },
+  {
+   "formula": "the-list",
+   "tpl": "تلات حاجات عن {topic}، وأولهم: {fact}."
+  },
+  {
+   "formula": "the-impossible",
+   "tpl": "حاجة شكلها مستحيلة: {fact}."
+  },
+  {
+   "formula": "the-before-after",
+   "tpl": "قبل ما تعرف إن {fact}، كان {topic} حاجة تانية خالص."
+  },
+  {
+   "formula": "the-insider",
+   "tpl": "اللي جوه المجال عارفينها: {fact}."
+  },
+  {
+   "formula": "the-comparison",
+   "tpl": "{topic}: المقارنة اللي بتفرق، و{fact}."
+  },
+  {
+   "formula": "the-origin",
+   "tpl": "الحكاية بدأت من هنا: {fact}."
+  },
+  {
+   "formula": "the-teardown",
+   "tpl": "هنفكك {topic} حتة حتة، وأول حتة: {fact}."
+  },
+  {
+   "formula": "the-question",
+   "tpl": "أغلب الناس بتفهم {topic} غلط، والغلطة مش في اللي بيعرفوه، في اللي مش بيعرفوه."
+  },
+  {
+   "formula": "the-superlative",
+   "tpl": "لو {topic} حاجة عادية، ليه محدش بيسأل عنها؟"
+  }
+ ],
+ "templates_ar_note": "قوالب هوك بالعامية المصرية، بتتملا بـ --topic و --fact في tools/hookgen.py. القالب خام: بيتقرا بصوت عالي ويتعاد كتابته بكلام صاحب القناة قبل التسجيل."
+}
