@@ -46,7 +46,7 @@
 | `skills/yt-setup/SKILL.md` | أول مرة، أو الصوت مش مظبوط | `python3 tools/setup.py` |
 | `skills/yt-ideas/SKILL.md` | محتاج أفكار فيديوهات أو شورتس | `python3 tools/hookgen.py` |
 | `skills/yt-hooks/SKILL.md` | عايز هوك، أو هوكك ضعيف | `python3 tools/hookscore.py` |
-| `skills/yt-script/SKILL.md` | عندك فكرة وعايز سكريبت | `python3 tools/hookscore.py` |
+| `skills/yt-script/SKILL.md` | عندك فكرة وعايز سكريبت | `python3 tools/scriptcheck.py` |
 | `skills/yt-storyboard/SKILL.md` | عندك سكريبت وعايز خطة تصوير وموشن | `python3 tools/storyboard.py` |
 | `skills/yt-package/SKILL.md` | عايز عنوان وصورة مصغرة، أو الـ CTR واطي | `python3 tools/title.py` |
 | `skills/yt-edit/SKILL.md` | ترانسكريبت وعايز قائمة قطع | `python3 tools/deadair.py` |
@@ -66,7 +66,7 @@
 
 ---
 
-## ٤. الأدوات (١٣) — كلها بايثون عادي، من غير أي مكتبة خارجية
+## ٤. الأدوات (١٤) — كلها بايثون عادي، من غير أي مكتبة خارجية
 
 ```bash
 python3 tools/setup.py                              # الإعداد: ٧ أسئلة ← profile/voice.md
@@ -77,6 +77,7 @@ python3 tools/hookscore.py --hook "هوك واحد"
 python3 tools/title.py --title "..." --thumb "..."
 python3 tools/storyboard.py script.md --wpm 125     # سكريبت ← ستوري بورد
 python3 tools/shorts.py transcript.srt               # الشورتس اللي جوه فيديو طويل
+python3 tools/scriptcheck.py script.md --target 420  # السكريبت جاهز يتقرا بصوت عالي؟
 python3 tools/claims.py script.md                   # استخراج الادعاءات اللي تتفحص
 python3 tools/social.py post.txt --platform x       # طول البوست والثريد
 python3 tools/deadair.py transcript.srt --floor 0.45

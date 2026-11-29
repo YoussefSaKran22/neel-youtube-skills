@@ -298,6 +298,41 @@ python3 tools/shorts.py samples/sample_transcript.srt
   واكتب أول سطر جديد لكل واحد — سطر الفيديو الطويل بيفترض سياق مش موجود.
 ```
 
+## فحص السكريبت قبل التسليم
+
+```bash
+python3 tools/scriptcheck.py samples/sample_script.md --target 180
+```
+
+كل فحص بيطلع بحالة: `ok` تمام، `!` بص عليه، `x` يتصلح قبل التسليم. الملف اللي تحت سكريبت المثال،
+وفيه تحذير واحد حقيقي: أطول جملة فيه ٥٠ كلمة.
+
+```
+  samples/sample_script.md   165 كلمة   ≈ 1:19 على 125 كلمة/دقيقة
+  SCRIPT CHECK / فحص السكريبت
+
+  x   الهوك / HOOK       42 WEAK / ضعيف — «إنت عارف إن الطماطم كانت بتتاكل زي التفاحة؟»
+       ← STAKES: قول هيخسر إيه لو فضل زي ما هو / name what it costs them to keep doing it this way
+  ok  البداية / OPENING    مفيش مقدمة قناة ولا طلب اشتراك في الأول
+  ok  التحويلة / TURN       في سطر بيقول الفيديو بيعمل إيه
+  !   الطول / LENGTH     165 كلمة ≈ 1:19 على 125 كلمة/دقيقة، والهدف 3:00
+       ← قصير بحوالي 100 ثانية
+  !   الجمل / SENTENCES  متوسط 16.5 كلمة، وأطول جملة 50 كلمة (الحد 25)
+       ← اقسم أطول جملة. الجملة اللي مش بتتقال في نفس واحد بتتقص في المونتاج.
+  ok  الحشو / FILLER     0 كلمة حشو (0.0 لكل ١٠٠ كلمة)
+  ok  كلمات أجنبية / FOREIGN    0 كلمة لاتينية
+  !   الأرقام / NUMBERS    3 رقم في السكريبت: ٢٠١٩، ٤٠، ٧٠٠
+       ← شغّل tools/claims.py وحدد مصدر كل رقم قبل التسليم.
+  ok  القفلة / CLOSING    «الحكاية مش عن الطماطم، الحكاية عن إن كل حاجة بنخاف منها غالبًا بنفهمها غلط في ال»
+  ok  على الشاشة / SCREEN     9 ملاحظة على الشاشة
+
+  1 حاجة تتصلح قبل التسليم، و3 بص عليهم.
+  الأداة بتقرا القواعد، مش بتقرا الفكرة. الحكم النهائي لصاحب القناة.
+```
+
+`--profile profile/voice.md` بيزوّد فحص لكلمات «مش بتقولها» من ملف الصوت، و`--strict` بيخلي الأمر
+يرجع exit 1 لو فيه حاجة `x`، عشان تقدر تحطه في سكربت.
+
 ## الادعاءات اللي تتفحص
 
 ```bash
@@ -474,6 +509,7 @@ python3 tools/swipe.py samples/sample_collected.json --json
 | `python3 tools/title.py samples/sample_titles.txt --json` | json ok (5 مفتاح/عنصر) |
 | `python3 tools/storyboard.py samples/sample_script.md --json` | json ok (6 مفتاح/عنصر) |
 | `python3 tools/shorts.py samples/sample_transcript.srt --json` | json ok (7 مفتاح/عنصر) |
+| `python3 tools/scriptcheck.py samples/sample_script.md --json` | json ok (8 مفتاح/عنصر) |
 | `python3 tools/claims.py samples/sample_script.md --json` | json ok (2 مفتاح/عنصر) |
 | `python3 tools/social.py samples/sample_post.txt --platform x --json` | json ok (5 مفتاح/عنصر) |
 | `python3 tools/deadair.py samples/sample_transcript.srt --json` | json ok (5 مفتاح/عنصر) |

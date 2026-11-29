@@ -39,7 +39,12 @@ description: >-
 python3 tools/hookscore.py hooks.txt          # ترتيب كل الهوكات
 python3 tools/hookscore.py --hook "هوك واحد"  # هوك واحد بالتفصيل
 python3 tools/hookscore.py hooks.txt --json   # مخرج للماكينة
+python3 tools/scriptcheck.py script.md --target 420 --profile profile/voice.md
 ```
+
+`scriptcheck.py` بيفحص السكريبت قبل ما تسلّمه: الهوك، البداية المحرّمة، الطول على وقت الهدف، طول
+الجمل، الحشو، الكلمات الأجنبية، الأرقام اللي محتاجة مصدر، القفلة، وملاحظات «على الشاشة». اللي
+بيرجع `x` يتصلح قبل التسليم، واللي بيرجع `!` بص عليه وقرر.
 
 ### اللي تسلّمه
 
