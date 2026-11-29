@@ -175,12 +175,12 @@ def main():
         current = open(out_path, encoding="utf-8-sig", errors="replace").read()
         if cur["complete"]:
             print(f"\n  {out_path} مليان أصلًا. لو عايز تكتبه من الأول: --force\n")
-            sys.exit(0)
+            sys.exit(1)
         if PRISTINE not in current:
             print(f"\n  {out_path} اتكتب قبل كده وفيه إجابات.")
             print("  الإعداد بيكتب الملف من الأول، فلو كملت هتمسح اللي اتكتب.")
             print("  عايز تكمل برضه؟ زوّد --force. عايز تعرف ناقص إيه؟ python3 tools/setup.py --check\n")
-            sys.exit(0)
+            sys.exit(1)
     if "--answers" in a:
         i = a.index("--answers")
         if i + 1 >= len(a) or not os.path.exists(a[i + 1]):

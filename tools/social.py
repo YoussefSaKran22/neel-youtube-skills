@@ -38,7 +38,7 @@ LIMITS = {
 
 def posts(text, thread):
     if not thread:
-        return [text.strip()]
+        return [text.strip()] if text.strip() else []
     parts = re.split(r"^\s*---\s*$", text, flags=re.M)
     return [p.strip() for p in parts if p.strip()]
 

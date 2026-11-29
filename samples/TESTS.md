@@ -29,6 +29,16 @@ python3 tools/setup.py --answers samples/sample_answers.txt --out /tmp/voice_dem
 
 ```
 
+  اكتبت /tmp/voice_demo.md
+  7 من 7 سؤال اتجاوبوا.
+  الخطوة اللي بعدها: python3 tools/setup.py --check
+  وبعدها: python3 tools/hookgen.py --topic "..." --fact "..."
+```
+
+لو شغّلته تاني والملف مليان، بيرفض وما بيكتبش حاجة، وبيرجع exit 1:
+
+```
+
   /tmp/voice_demo.md مليان أصلًا. لو عايز تكتبه من الأول: --force
 ```
 
@@ -462,6 +472,12 @@ claims.py - استخرج الادعاءات اللي محتاجة مصدر من 
 
 ```
 could not read at least 8 data points from that csv
+```
+
+`python3 tools/social.py /tmp/empty.txt` → exit 1
+
+```
+الملف فاضي
 ```
 
 ## اللي بيتأكد منه كل إصدار
