@@ -79,7 +79,7 @@ neel-youtube-skills/
 │   ├── voice.template.md     القالب اللي الإعداد بيستخدمه
 │   └── voice.example.md      مثال مليان، عشان تشوف الشكل
 ├── skills/                   ١٧ مهارة، كل واحدة SKILL.md
-├── tools/                    ١٥ سكربت + hooks.json + ytcommon.py
+├── tools/                    ١٦ سكربت + hooks.json + ytcommon.py
 └── samples/                  أمثلة عربية + سجل الاختبارات
 ```
 
@@ -111,12 +111,13 @@ neel-youtube-skills/
 
 ---
 
-## الأدوات الـ ١٥
+## الأدوات الـ ١٦
 
 كلها بايثون قياسي، من غير أي مكتبة خارجية، من غير اتصال بالنت، من غير `eval` ولا `exec`، ومن غير
 أي تشفير أو ضغط للكود. تقدر تقراها سطر سطر.
 
 ```bash
+python3 tools/doctor.py                              # الحزمة سليمة ولا فيها مشكلة
 python3 tools/setup.py                               # الإعداد
 python3 tools/setup.py --check                       # ملف الأسلوب كامل ولا ناقص
 python3 tools/hookgen.py --topic "النوم" --fact "المخ بيغسل نفسه وأنت نايم"
@@ -191,7 +192,7 @@ MIT. استخدم وعدّل وانشر — بشرط تفضل شايل إشعا�
 ## English
 
 An Arabic (Egyptian colloquial + simplified MSA) and English YouTube skills pack for any
-Arabic-speaking creator, any niche. Plain Markdown plus fifteen stdlib-only Python tools, so any AI
+Arabic-speaking creator, any niche. Plain Markdown plus sixteen stdlib-only Python tools, so any AI
 agent can run it. Start with `skills/yt-setup/SKILL.md`: seven questions write your own
 `profile/voice.md`. Then ask your agent for the skill you need. It writes; you publish. Nothing
 calls the network, nothing invents a number, and every run ends with "Ship it, or change it?".

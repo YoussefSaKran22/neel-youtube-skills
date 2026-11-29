@@ -66,9 +66,10 @@
 
 ---
 
-## ٤. الأدوات (١٥) — كلها بايثون عادي، من غير أي مكتبة خارجية
+## ٤. الأدوات (١٦) — كلها بايثون عادي، من غير أي مكتبة خارجية
 
 ```bash
+python3 tools/doctor.py                             # فحص الحزمة قبل أي حاجة
 python3 tools/setup.py                              # الإعداد: ٧ أسئلة ← profile/voice.md
 python3 tools/setup.py --check                      # الملف ناقص ولا كامل
 python3 tools/hookgen.py --topic "..." --fact "..."  # هوكات من قوالب عربية

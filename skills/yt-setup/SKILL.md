@@ -49,6 +49,7 @@ description: >-
 ### التنفيذ
 
 ```bash
+python3 tools/doctor.py                # الأول: الحزمة سليمة؟
 python3 tools/setup.py                 # أسئلة تفاعلية، بتكتب profile/voice.md
 python3 tools/setup.py --answers a.txt # من ملف key=value
 python3 tools/setup.py --check         # ناقص ولا كامل
