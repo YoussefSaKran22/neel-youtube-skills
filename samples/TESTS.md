@@ -484,6 +484,17 @@ could not read at least 8 data points from that csv
 الملف فاضي
 ```
 
+مسار فولدر بدل ملف، أو رقم متكتب بالحروف، بيتقال في سطر بدل ما يطلع traceback.
+`python3 tools/title.py samples` → exit 1
+
+```
+  مش عارف أكمّل: [Errno 21] Is a directory: 'samples'
+  Could not continue: [Errno 21] Is a directory: 'samples'
+  راجع المسار أو الرقم اللي كتبته. / Check the path or the number you typed.
+```
+
+نفس الرسالة مع `--duration abc` أو `--min abc` أو `--target abc`.
+
 خيار غلط أو متكتب غلط بيتوقف بدل ما يتجاهل بهدوء. `--facts` بدل `--fact` → exit 2
 
 ```

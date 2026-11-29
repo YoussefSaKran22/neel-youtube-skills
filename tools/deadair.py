@@ -115,4 +115,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\n  تمام، وقفت. / Stopped.")
+        sys.exit(1)
+    except (OSError, ValueError, ZeroDivisionError) as e:
+        print(f"\n  مش عارف أكمّل: {e}")
+        print(f"  Could not continue: {e}")
+        print("  راجع المسار أو الرقم اللي كتبته. / Check the path or the number you typed.\n")
+        sys.exit(1)
