@@ -31,7 +31,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ytcommon import lang, read_text, reject_unknown, word_count, words   # noqa: E402
+from ytcommon import lang, read_text, reject_unknown, strip_markup, word_count, words  # noqa: E402
 from hookscore import FIX, PROPS, score as hook_score, band                       # noqa: E402
 
 BANNED_OPENERS = [
@@ -55,19 +55,6 @@ HESITATION = {
     "امم", "اه", "اها", "يعني", "طيب", "خلاص", "بصراحه", "تمام", "اوكيه", "اوكي", "ماشي", "يلا",
     "um", "uh", "er", "ah", "okay", "basically", "literally", "actually",
 }
-
-
-def strip_markup(text):
-    """Drop headings, bold markers and screen-note-only lines: none of them are spoken."""
-    keep = []
-    for line in text.splitlines():
-        s = line.strip()
-        if not s or s.startswith("#"):
-            continue
-        if s.startswith("[") and s.endswith("]"):
-            continue
-        keep.append(re.sub(r"\*\*|__|`", "", s))
-    return "\n".join(keep)
 
 
 def sentences(text):

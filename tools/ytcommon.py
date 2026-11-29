@@ -132,6 +132,19 @@ def mmss(t):
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
 
+def strip_markup(text):
+    """Drop markdown headings, bold markers and screen-note-only lines: none of them are spoken."""
+    keep = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith("[") and s.endswith("]"):
+            continue
+        keep.append(re.sub(r"\*\*|__|`", "", s))
+    return "\n".join(keep)
+
+
 def read_text(path):
     """Read a text file as UTF-8, tolerating a BOM and bad bytes."""
     with open(path, encoding="utf-8-sig", errors="replace") as fh:

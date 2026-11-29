@@ -29,11 +29,27 @@ description: >-
 ### الوسوم، بصراحة
 
 الوسوم إشارة ضعيفة ويوتيوب نفسه قال كده. استخدمها للتمييز — الإملاءات المختلفة، أسماء الأدوات،
-الاختصارات اللي الناس بتكتبها — وخلاص. ١٥ كفاية. حيطة وسوم مش استراتيجية، وحشر وسوم مش ليها علاقة
-مخالف للشروط.
+الاختصارات اللي الناس بتكتبها — وخلاص. حيطة وسوم مش استراتيجية، وحشر وسوم مش ليها علاقة مخالف للشروط.
+
+الأرقام الرسمية (توثيق يوتيوب، نوفمبر ٢٠٢٦): **الوسوم** مفيش حد لعددها، بس القايمة كلها ٥٠٠ حرف،
+والفاصلة بين الوسوم والاقتباسين اللي يوتيوب بيحطهم حوالين أي وسم فيه مسافة بيتحسبوا من الـ٥٠٠.
+**الهاشتاجات** تلاتة بس بتظهر فوق العنوان، وأكتر من ٦٠ في الفيديو معناها إن يوتيوب بيتجاهلهم كلهم
+(رقم ١٥ اللي منتشر في المواقع قديم). **الوصف** ٥٠٠٠ حرف، و**العنوان** ١٠٠.
 
 **بالعربي الوسوم بتفرق أكتر شوية** بسبب تعدد الإملاءات: اكتب «القلب» و«القلب العضلي» و«heart» مع بعض
 لو الفيديو عن القلب، واكتب الإملاءات البديلة (ه/ة، ي/ى، أ/ا) للأسماء المهمة.
+
+### الأداة
+
+```bash
+python3 tools/seo.py --title "..." --script script.md --transcript transcript.srt
+python3 tools/seo.py description.txt --title "..."
+python3 tools/seo.py --title "..." --tags "طماطم, تاريخ الأكل, مطبخ"
+```
+
+الأول بيكتب مسودة وصف: أول سطر من السكريبت، فقرتين، الفصول من الترانسكريبت، وسطر هاشتاجات — وبتعدّلها
+إنت. التاني بيفحص اللي إنت كتبته على الحدود اللي فوق. `--tags` بيحسب ميزانية الوسوم بالطريقة اللي
+يوتيوب بيحسب بيها، مش بطريقة عدد الكلمات.
 
 ### اختبار الاستعلام
 
@@ -44,9 +60,12 @@ description: >-
 
 The first two description lines are the only ones anyone reads: they show above "...more" and they
 are the search snippet. Then the link, then chapters, then the long version. Tags are a weak signal
-(YouTube says so): use them for disambiguation, spellings, tool names, fifteen is plenty. Before
-handing anything over, write the three queries this video should win and check the title and first
-two lines contain those words. In Arabic, spelling variants (ه/ة, ي/ى, أ/ا) matter more than volume.
+(YouTube says so): use them for disambiguation, spellings, tool names. The documented numbers: tags
+have no count limit but the whole list is 500 characters, commas and the quotes around a multi-word
+tag included; three hashtags show above the title and more than 60 means all of them are ignored; the
+description is 5,000 characters and the title 100. `tools/seo.py` builds a draft and checks all of it.
+Before handing anything over, write the three queries this video should win and check the title and
+first two lines contain those words. In Arabic, spelling variants (ه/ة, ي/ى, أ/ا) matter more.
 
 ## البوابة / The gate
 

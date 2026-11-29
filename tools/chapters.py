@@ -31,20 +31,11 @@ def keywords(text):
     return {w for w in words(text) if len(w) >= 4 and w not in STOP}
 
 
-def main():
-    reject_unknown(sys.argv[1:], {"--json", "--target"})
-    a = sys.argv[1:]
-    as_json = "--json" in a
-    a = [x for x in a if x != "--json"]
-    target = int(a[a.index("--target") + 1]) if "--target" in a else 7
-    rest = [x for x in a if not x.startswith("--") and not x.isdigit()]
-    if not rest or not os.path.exists(rest[0]):
-        print(__doc__)
-        sys.exit(1)
-    cues = load(rest[0])
+def build(cues, target=7):
+    """Chapter candidates from cues: (chapters, valid). Same rules YouTube states: three or more,
+    the first at 00:00, and every chapter at least ten seconds long."""
     if len(cues) < 6:
-        print("too few cues to chapter")
-        sys.exit(1)
+        return [], False
     dur = cues[-1][1]
     cand = []
     for i in range(1, len(cues)):
@@ -74,6 +65,24 @@ def main():
         chapters.append({"start": round(t, 2), "label": mmss(t), "draft_title": title,
                          "seconds": round(end - t, 2)})
     ok = len(chapters) >= 3 and chapters[0]["start"] == 0 and all(c["seconds"] >= MIN for c in chapters)
+    return chapters, ok
+
+
+def main():
+    reject_unknown(sys.argv[1:], {"--json", "--target"})
+    a = sys.argv[1:]
+    as_json = "--json" in a
+    a = [x for x in a if x != "--json"]
+    target = int(a[a.index("--target") + 1]) if "--target" in a else 7
+    rest = [x for x in a if not x.startswith("--") and not x.isdigit()]
+    if not rest or not os.path.exists(rest[0]):
+        print(__doc__)
+        sys.exit(1)
+    cues = load(rest[0])
+    if len(cues) < 6:
+        print("too few cues to chapter")
+        sys.exit(1)
+    chapters, ok = build(cues, target)
     if as_json:
         print(json.dumps({"valid": ok, "chapters": chapters}, indent=1, ensure_ascii=False))
         return

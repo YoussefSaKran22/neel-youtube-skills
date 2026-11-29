@@ -333,6 +333,50 @@ python3 tools/scriptcheck.py samples/sample_script.md --target 180
 `--profile profile/voice.md` بيزوّد فحص لكلمات «مش بتقولها» من ملف الصوت، و`--strict` بيخلي الأمر
 يرجع exit 1 لو فيه حاجة `x`، عشان تقدر تحطه في سكربت.
 
+## الوصف والوسوم
+
+```bash
+python3 tools/seo.py --title "ليه الطماطم كانت بتتاكل زي التفاحة؟" --script samples/sample_script.md --transcript samples/sample_transcript.srt
+```
+
+بيكتب مسودة وصف من السكريبت والترانسكريبت (أول سطر، فقرتين، الفصول، سطر هاشتاجات)، وبعدها بفحصها
+على الحدود اللي يوتيوب بيوثّقها. المسودة دي تتعدل — الأداة مش بتعرف لينكات حد ولا بتخترع مصادر.
+
+```
+  مسودة وصف — عدّلها قبل ما تلزقها / Draft description, edit before pasting:
+
+  إنت عارف إن الطماطم كانت بتتاكل زي التفاحة؟
+  
+  في ناس كانت فاكرة إنها سامة. الحكاية بدأت في أمريكا الجنوبية، وبالظبط في جبال الأنديز، من حوالي ٧٠٠ سنة.
+  
+  الفصول / Chapters
+  0:00 عارف الطماطم بتتاكل
+  0:11 فاكر وبالظبط حوالي
+  0:32 الطماطم نابولي وثوم
+  1:06 وحطوا تاني العشرين
+  1:17 بياكلوا حوالي للفرد
+  1:28 الطماطم زمان منها
+  
+  🔗 روابط / Links:
+  
+  #الطماطم #بتتاكل #التفاحه
+
+  SEO CHECK / فحص الوصف — draft   360 حرف
+
+  ok  الطول / LENGTH     360 من 5000 حرف
+  ok  أول سطور / FIRST      «إنت عارف إن الطماطم كانت بتتاكل زي التفاحة؟  في ناس كانت فاكرة إنها سامة. الحكاية بدأت في »
+  ok  الهاشتاجات / HASHTAGS   3 هاشتاج: #الطماطم #بتتاكل #التفاحه
+  ok  الفصول / CHAPTERS   6 فصل
+  ok  العنوان / TITLE      35 من 100 حرف
+  ok  كلمات العنوان / KEYWORDS   كل كلمات العنوان موجودة في الوصف
+
+  الوصف نضيف.
+  الحدود دي من توثيق يوتيوب نفسه. الوسوم إشارة ضعيفة — يوتيوب بيقول كده.
+  YouTube's own docs: tags play a minimal role; the title, thumbnail and description matter more.
+```
+
+وفي وضع الفحص بتديها وصف مكتوب: `python3 tools/seo.py description.txt --title "..."`.
+
 ## الادعاءات اللي تتفحص
 
 ```bash
@@ -510,6 +554,7 @@ python3 tools/swipe.py samples/sample_collected.json --json
 | `python3 tools/storyboard.py samples/sample_script.md --json` | json ok (6 مفتاح/عنصر) |
 | `python3 tools/shorts.py samples/sample_transcript.srt --json` | json ok (7 مفتاح/عنصر) |
 | `python3 tools/scriptcheck.py samples/sample_script.md --json` | json ok (8 مفتاح/عنصر) |
+| `python3 tools/seo.py samples/sample_post.txt --json` | json ok (9 مفتاح/عنصر) |
 | `python3 tools/claims.py samples/sample_script.md --json` | json ok (2 مفتاح/عنصر) |
 | `python3 tools/social.py samples/sample_post.txt --platform x --json` | json ok (5 مفتاح/عنصر) |
 | `python3 tools/deadair.py samples/sample_transcript.srt --json` | json ok (5 مفتاح/عنصر) |

@@ -55,7 +55,7 @@
 | `skills/yt-remix/SKILL.md` | فيديو خلص وعايز بوست وثريد وشورتس | `python3 tools/social.py` |
 | `skills/yt-factcheck/SKILL.md` | قبل النشر: الأرقام والادعاءات | `python3 tools/claims.py` |
 | `skills/yt-retention/SKILL.md` | ناس بتسيب الفيديو وعايز تعرف فين | `python3 tools/retention.py` |
-| `skills/yt-seo/SKILL.md` | الوصف والوسوم والبحث | — |
+| `skills/yt-seo/SKILL.md` | الوصف والوسوم والبحث | `python3 tools/seo.py` |
 | `skills/yt-comment/SKILL.md` | الكومنتات محتاجة ترتيب وردود | — |
 | `skills/yt-plan/SKILL.md` | خطة أسبوع أو شهر | — |
 | `skills/yt-viral/SKILL.md` | إيه اللي شغال في المجال | `python3 tools/swipe.py` |
@@ -66,7 +66,7 @@
 
 ---
 
-## ٤. الأدوات (١٤) — كلها بايثون عادي، من غير أي مكتبة خارجية
+## ٤. الأدوات (١٥) — كلها بايثون عادي، من غير أي مكتبة خارجية
 
 ```bash
 python3 tools/setup.py                              # الإعداد: ٧ أسئلة ← profile/voice.md
@@ -78,6 +78,7 @@ python3 tools/title.py --title "..." --thumb "..."
 python3 tools/storyboard.py script.md --wpm 125     # سكريبت ← ستوري بورد
 python3 tools/shorts.py transcript.srt               # الشورتس اللي جوه فيديو طويل
 python3 tools/scriptcheck.py script.md --target 420  # السكريبت جاهز يتقرا بصوت عالي؟
+python3 tools/seo.py description.txt --title "..."  # الوصف والوسوم على حدود يوتيوب
 python3 tools/claims.py script.md                   # استخراج الادعاءات اللي تتفحص
 python3 tools/social.py post.txt --platform x       # طول البوست والثريد
 python3 tools/deadair.py transcript.srt --floor 0.45
