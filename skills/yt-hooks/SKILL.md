@@ -76,6 +76,9 @@ python3 tools/hookscore.py hooks.txt          # خمس هوكات مرتبين
 - **اتنين** بس في الآخر، ومعاهم: الفورمة اللي كسبت، وليه مناسبة للفكرة دي.
 - جملة واحدة: الهوك ده بيوعد بإيه، والفيديو بينفّذ الوعد ده فين بالظبط.
 
+`--fact` تبقى جملة قصيرة واحدة: الحقيقة اللي هتكشفها، مش الشرح كله. لو حطيت الشرح كله،
+القوالب هتطلع جمل طويلة مش هوكات.
+
 عمرك ما تسلّم هوك واحد. الهوك الواحد معناه إنك اخترت بدل صاحب القناة.
 
 ## English
@@ -83,8 +86,9 @@ python3 tools/hookscore.py hooks.txt          # خمس هوكات مرتبين
 The hook is the first 15 seconds and it confirms the title, opens a question, and proves the payoff
 exists. 21 formulas live in `tools/hooks.json`; `hookgen.py` fills 19 Egyptian templates with your
 topic and fact, `hookscore.py` scores them. Templates are raw material: read aloud, keep two, rewrite
-in your own voice. Never deliver one hook, never invent a number, never open with a channel intro or
-a subscribe pitch.
+in your own voice. Keep `--fact` to one short clause: the reveal, not the whole explanation; a long
+fact turns every template into a run-on. Never deliver one hook, never invent a number, never open
+with a channel intro or a subscribe pitch.
 
 ## البوابة / The gate
 

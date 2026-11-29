@@ -10,6 +10,9 @@ template is raw material, not a finished hook: it puts your topic and your fact 
 already has a turn in it. Read them out loud, keep the two that sound like you, and rewrite them in
 your own words before recording.
 
+Keep --fact to one short clause: the reveal itself, not the whole explanation. A long fact
+turns every template into a run-on that takes ten seconds to say.
+
 The fact has to be true and has to be yours. This tool cannot check it, and a template will happily
 make a false number sound confident. Run tools/claims.py on the script afterwards.
 
