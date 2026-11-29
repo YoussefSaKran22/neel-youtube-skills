@@ -268,6 +268,36 @@ python3 tools/storyboard.py samples/sample_script.md --target 180
     ! مقطع 7: 50 كلمة على لقطة واحدة — قسّمه أو غيّر الكادر في النص.
 ```
 
+## الشورتس جوه فيديو طويل
+
+```bash
+python3 tools/shorts.py samples/sample_transcript.srt
+```
+
+المقطع لازم يفتح على فكرة كاملة، وفيه تحويلة، وبينتهي بجملة — مش على «أشوفك في الحلقة الجاية».
+الملف ده قصير (١:٤٩) فطلع تلات مرشحين؛ في فيديو عادي بيطلع خمسة.
+
+```
+
+  samples/sample_transcript.srt   20 مقطع   المدة 1:49   89 مرشح بين 20 و 55 ثانية
+  SHORTS CANDIDATES / مرشحين الشورتس — أفضل 3
+
+  1. 0:00 → 0:23  (23 ثانية، 59 كلمة)   سكور 57
+     أول سطر: إنت عارف إن الطماطم كانت بتتاكل زي التفاحة؟ في ناس كانت فاكرة إنها سامة
+     آخر سطر: الحكاية بدأت في أمريكا الجنوبية، وبالظبط في جبال الأنديز، من حوالي سبعمية سنة
+     فيه: بيفتح على فكرة كاملة / opens clean + بينتهي بجملة / ends on a line
+
+  2. 0:38 → 1:06  (28 ثانية، 57 كلمة)   سكور 55
+     أول سطر: وفي القرن التسعتاشر، ناس في نابولي لقوا إنها بتحلي الصلصة، وده اللي غيّر كل حاجة
+     آخر سطر: ناس في نابولي كانوا بيطبخوا الطماطم مع زيت وثوم وبصل، وسموها صلصة الحب
+     فيه: بيفتح على فكرة كاملة / opens clean + بينتهي بجملة / ends on a line
+
+
+  التوقيت من الترانسكريبت، مش من التسجيل النهائي. راجع الكادر الرأسي بإيدك:
+  اللي بيتقص من إطار ١٦:٩، ونص على الشاشة متكرر، ووش مقصوص.
+  واكتب أول سطر جديد لكل واحد — سطر الفيديو الطويل بيفترض سياق مش موجود.
+```
+
 ## الادعاءات اللي تتفحص
 
 ```bash
@@ -443,6 +473,7 @@ python3 tools/swipe.py samples/sample_collected.json --json
 | `python3 tools/hookscore.py samples/sample_hooks.txt --json` | json ok (5 مفتاح/عنصر) |
 | `python3 tools/title.py samples/sample_titles.txt --json` | json ok (5 مفتاح/عنصر) |
 | `python3 tools/storyboard.py samples/sample_script.md --json` | json ok (6 مفتاح/عنصر) |
+| `python3 tools/shorts.py samples/sample_transcript.srt --json` | json ok (7 مفتاح/عنصر) |
 | `python3 tools/claims.py samples/sample_script.md --json` | json ok (2 مفتاح/عنصر) |
 | `python3 tools/social.py samples/sample_post.txt --platform x --json` | json ok (5 مفتاح/عنصر) |
 | `python3 tools/deadair.py samples/sample_transcript.srt --json` | json ok (5 مفتاح/عنصر) |

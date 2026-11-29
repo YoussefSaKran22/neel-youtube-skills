@@ -51,7 +51,7 @@
 | `skills/yt-package/SKILL.md` | عايز عنوان وصورة مصغرة، أو الـ CTR واطي | `python3 tools/title.py` |
 | `skills/yt-edit/SKILL.md` | ترانسكريبت وعايز قائمة قطع | `python3 tools/deadair.py` |
 | `skills/yt-chapters/SKILL.md` | عايز شابترز تظهر فعلًا | `python3 tools/chapters.py` |
-| `skills/yt-shorts/SKILL.md` | عايز شورتس من فيديو طويل | `python3 tools/hookscore.py` |
+| `skills/yt-shorts/SKILL.md` | عايز شورتس من فيديو طويل | `python3 tools/shorts.py` |
 | `skills/yt-remix/SKILL.md` | فيديو خلص وعايز بوست وثريد وشورتس | `python3 tools/social.py` |
 | `skills/yt-factcheck/SKILL.md` | قبل النشر: الأرقام والادعاءات | `python3 tools/claims.py` |
 | `skills/yt-retention/SKILL.md` | ناس بتسيب الفيديو وعايز تعرف فين | `python3 tools/retention.py` |
@@ -66,7 +66,7 @@
 
 ---
 
-## ٤. الأدوات (١٢) — كلها بايثون عادي، من غير أي مكتبة خارجية
+## ٤. الأدوات (١٣) — كلها بايثون عادي، من غير أي مكتبة خارجية
 
 ```bash
 python3 tools/setup.py                              # الإعداد: ٧ أسئلة ← profile/voice.md
@@ -76,6 +76,7 @@ python3 tools/hookscore.py hooks.txt                # ترتيب الهوكات
 python3 tools/hookscore.py --hook "هوك واحد"
 python3 tools/title.py --title "..." --thumb "..."
 python3 tools/storyboard.py script.md --wpm 125     # سكريبت ← ستوري بورد
+python3 tools/shorts.py transcript.srt               # الشورتس اللي جوه فيديو طويل
 python3 tools/claims.py script.md                   # استخراج الادعاءات اللي تتفحص
 python3 tools/social.py post.txt --platform x       # طول البوست والثريد
 python3 tools/deadair.py transcript.srt --floor 0.45

@@ -15,7 +15,11 @@ description: >-
 
 ### الاختيار
 
-اقرا الترانسكريبت ولاقي مقاطع من **٢٠ لـ ٥٥ ثانية** فيهم التلاتة دول:
+ابدأ بالأداة: `python3 tools/shorts.py transcript.srt` بترتّب المقاطع بتوقيتاتها وسكور كل واحد،
+وبتديها ليك بالأول سطر وآخر سطر عشان ترفض من غير ما تقرا الترانسكريبت كله. الأداة مش بتشوف الكادر،
+فالقرار النهائي ليك.
+
+وهي بتدوّر على مقاطع من **٢٠ لـ ٥٥ ثانية** فيهم التلاتة دول:
 
 1. بيفتح على فكرة كاملة. لو أول جملة محتاجة الدقيقة اللي قبلها، ده مش شورت.
 2. فيه تحويلة — ادعاء، وبعده حاجة بتعقّده أو بتثبته.
@@ -46,8 +50,9 @@ description: >-
 
 ## English
 
-A Short cut from a long video is a moment that survives without the video around it. Pick spans of
-20-55s that open on a complete thought, contain a turn, and end on a line. Show the top five with
+A Short cut from a long video is a moment that survives without the video around it. Run
+`python3 tools/shorts.py transcript.srt` first: it ranks 20-55s spans on those three things and prints
+each with its first and last line. It cannot see the frame, so the final call is yours. Show the top five with
 timecodes and first lines. For each: write a NEW first line and score it with `hookscore.py`, give
 on-screen text for the first two seconds in different words, name the loop point, and note the
 vertical crop.
