@@ -17,6 +17,9 @@ import hashlib
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ytcommon import reject_unknown  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "SHA256SUMS")
 
@@ -30,6 +33,7 @@ def sha256(path):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--quiet"})
     quiet = "--quiet" in sys.argv[1:]
     if not os.path.exists(MANIFEST):
         print("SHA256SUMS not found - run this from inside the pack")

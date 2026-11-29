@@ -23,6 +23,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ytcommon import reject_unknown  # noqa: E402
 from ytcommon import read_text            # noqa: E402
 
 PATTERNS = [
@@ -50,6 +51,7 @@ def sentences(text):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--json", "--md"})
     a = sys.argv[1:]
     as_json = "--json" in a
     as_md = "--md" in a

@@ -11,8 +11,9 @@ the tool can say which second a cliff is at, or match the transcript to it. With
 the leak, the cliffs and the slide, but the cliffs are reported as positions, not seconds.
 
 Get the file from Studio: Analytics -> a video -> Engagement -> the audience-retention chart ->
-the download icon -> "Audience retention". Two columns, a position (percent or seconds) and a
-percentage still watching.
+the download icon -> "Audience retention". Two columns, a position and a percentage still watching.
+The position column is read in all three shapes it comes in: Studio's 0..1 elapsed ratio, a
+0..100 percentage, or seconds.
 
 It reports three things, because they are three different problems with three different fixes:
   HOOK LEAK    what you lost in the first 30 seconds
@@ -27,6 +28,9 @@ import csv
 import json
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ytcommon import reject_unknown  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deadair import load as load_cues          # noqa: E402
@@ -50,6 +54,7 @@ def load_csv(path):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--duration", "--json", "--transcript"})
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]
@@ -74,7 +79,15 @@ def main():
         sys.exit(1)
     xs = [r[0] for r in rows]
     ys = [r[1] for r in rows]
+    # The position column comes in three shapes: Studio's "Elapsed video time ratio" (0..1), a
+    # percentage (0..100), or seconds. Scale the ratio first, then use --duration to tell seconds
+    # from percentages, because a short video's seconds axis also fits under 100.
+    if 0.011 < max(xs) <= 1.05:
+        xs = [x * 100.0 for x in xs]
+        rows = list(zip(xs, ys))
     pct_axis = max(xs) <= 100.5
+    if dur and max(xs) < 99.5 and abs(max(xs) - dur) <= max(2.0, 0.02 * dur):
+        pct_axis = False
 
     def at(x):
         return (x / 100.0 * dur) if (pct_axis and dur) else x

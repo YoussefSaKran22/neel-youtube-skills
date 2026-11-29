@@ -394,6 +394,10 @@ python3 tools/retention.py samples/sample_retention.csv
               a flat slide is pacing, not content. Cut the middle, do not rewrite it.
 ```
 
+عمود الموضع في تصدير Studio بيتقرا في التلات أشكال اللي بيطلع بيها: نسبة من ٠ لـ١
+(`Elapsed video time ratio`)، نسبة مئوية من ٠ لـ١٠٠، أو ثواني. نسبة ٠–١ وحدها من غير `--duration`
+بتديك المنحدرات، لكن التوقيت بالثواني محتاج طول الفيديو.
+
 ## المضاعف فوق متوسط القناة
 
 ```bash
@@ -478,6 +482,14 @@ could not read at least 8 data points from that csv
 
 ```
 الملف فاضي
+```
+
+خيار غلط أو متكتب غلط بيتوقف بدل ما يتجاهل بهدوء. `--facts` بدل `--fact` → exit 2
+
+```
+  خيار مش معروف: --facts
+  Unknown option: --facts
+  الخيارات المتاحة / options: --fact --json --limit --score --topic
 ```
 
 ## اللي بيتأكد منه كل إصدار

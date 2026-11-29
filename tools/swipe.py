@@ -24,7 +24,7 @@ import statistics
 import sys
 
 from ytcommon import norm, read_text
-
+from ytcommon import reject_unknown
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORMULAS = json.loads(read_text(os.path.join(HERE, "hooks.json")))["hooks"]
 
@@ -49,6 +49,7 @@ def classify(title):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--json", "--min"})
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]

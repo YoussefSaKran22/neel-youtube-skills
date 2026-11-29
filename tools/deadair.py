@@ -22,7 +22,7 @@ import re
 import sys
 
 from ytcommon import read_text, words
-
+from ytcommon import reject_unknown
 # A cue counts as filler when EVERY word in it is one of these.
 FILLER_ONLY = {
     "um", "uh", "er", "ah", "so", "okay", "ok", "right", "yeah", "like", "anyway", "basically",
@@ -61,6 +61,7 @@ def is_filler(text):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--floor", "--json"})
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]

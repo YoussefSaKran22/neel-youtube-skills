@@ -22,7 +22,7 @@ import re
 import sys
 
 from ytcommon import STOP, VAGUE, has_ar, norm, read_text, words
-
+from ytcommon import reject_unknown
 DESKTOP, MOBILE, HARD = 60, 40, 100
 
 
@@ -87,6 +87,7 @@ def show(r):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--desktop", "--json", "--mobile", "--thumb", "--title"})
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]

@@ -23,6 +23,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ytcommon import reject_unknown  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
@@ -38,6 +41,7 @@ def fill(tpl, topic, fact):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--fact", "--json", "--limit", "--score", "--topic"})
     a = sys.argv[1:]
     as_json = "--json" in a
     do_score = "--score" in a

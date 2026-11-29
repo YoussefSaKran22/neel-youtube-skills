@@ -16,6 +16,20 @@ before you can count or match anything.
 """
 import re
 
+def reject_unknown(argv, allowed):
+    """Stop on a flag this tool does not take, instead of quietly ignoring it.
+
+    A typo like --facts instead of --fact would otherwise be dropped on the floor: the tool runs,
+    prints a full report, and the value the user thought they passed was never used.
+    """
+    for x in argv:
+        if x.startswith("--") and x not in allowed:
+            print(f"\n  خيار مش معروف: {x}")
+            print(f"  Unknown option: {x}")
+            print(f"  الخيارات المتاحة / options: {' '.join(sorted(allowed))}\n")
+            raise SystemExit(2)
+
+
 TASHKEEL = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
 AR_CHARS = re.compile(r"[\u0600-\u06FF]")
 WORD = re.compile(r"[^\W_]+(?:['\u2019][^\W_]+)*", re.UNICODE)

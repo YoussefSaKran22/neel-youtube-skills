@@ -22,6 +22,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ytcommon import reject_unknown  # noqa: E402
 from ytcommon import read_text            # noqa: E402
 
 LIMITS = {
@@ -44,6 +45,7 @@ def posts(text, thread):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--json", "--list", "--platform", "--thread"})
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]

@@ -22,6 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ytcommon import reject_unknown  # noqa: E402
 from deadair import load                      # same parser, one implementation
 from ytcommon import STOP, mmss, words        # noqa: E402
 
@@ -31,6 +32,7 @@ def keywords(text):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--json", "--target"})
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]

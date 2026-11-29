@@ -29,6 +29,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ytcommon import reject_unknown  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, "profile", "voice.template.md")
 DEFAULT_OUT = os.path.join(ROOT, "profile", "voice.md")
@@ -138,6 +141,7 @@ def check(path):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--answers", "--check", "--force", "--json", "--out"})
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]

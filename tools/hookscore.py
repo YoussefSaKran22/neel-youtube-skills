@@ -26,7 +26,7 @@ import os
 import sys
 
 from ytcommon import CONCRETE, CLOSED, FILLER, VAGUE, YOU, STAKE, CURIOSITY, norm, words, read_text
-
+from ytcommon import reject_unknown
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORMULAS = json.loads(read_text(os.path.join(HERE, "hooks.json")))["hooks"]
 
@@ -149,6 +149,7 @@ def report(t, parts, verdict, f, hits):
 
 
 def main():
+    reject_unknown(sys.argv[1:], {"--hook", "--json"})
     a = sys.argv[1:]
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]
