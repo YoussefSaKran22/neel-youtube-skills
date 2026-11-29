@@ -118,7 +118,7 @@ python3 tools/retention.py retention.csv --duration 600
 python3 tools/swipe.py collected.json --min 2.0      # مضاعفات فوق متوسط القناة
 ```
 
-`--json` شغال في كل الأدوات ماعدا `verify.py` لو عايز مخرج للماكينة.
+`--json` شغال في كل الأدوات ماعدا `setup.py` (تفاعلي) و`verify.py` — لو عايز مخرج للماكينة.
 
 ### العربي جوه الأدوات
 
