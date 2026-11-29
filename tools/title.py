@@ -104,6 +104,10 @@ def main():
     mobile = int(opt.get("--mobile", MOBILE))
     thumb = opt.get("--thumb")
     if "--title" in opt:
+        if not opt["--title"].strip():
+            print("\n  مفيش عنوان. اكتبه بعد --title، أو حط العناوين في ملف سطر سطر.\n")
+            print("  Empty title.\n")
+            sys.exit(1)
         rows = [check(opt["--title"], thumb, desktop, mobile)]
     elif rest and os.path.exists(rest[0]):
         rows = [check(l, thumb, desktop, mobile) for l in read_text(rest[0]).splitlines() if l.strip()]

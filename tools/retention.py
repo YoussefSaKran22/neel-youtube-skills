@@ -3,7 +3,12 @@
 
     python3 tools/retention.py retention.csv
     python3 tools/retention.py retention.csv --transcript transcript.srt   # names what was said
+    python3 tools/retention.py retention.csv --transcript transcript.srt --duration 613
     python3 tools/retention.py retention.csv --json
+
+A CSV exported with positions as PERCENTAGES needs --duration (the video length in seconds) before
+the tool can say which second a cliff is at, or match the transcript to it. Without it you still get
+the leak, the cliffs and the slide, but the cliffs are reported as positions, not seconds.
 
 Get the file from Studio: Analytics -> a video -> Engagement -> the audience-retention chart ->
 the download icon -> "Audience retention". Two columns, a position (percent or seconds) and a
@@ -100,6 +105,7 @@ def main():
             said[str(c["from"])] = " ".join(near)[:140]
     out = {"points": len(rows), "start": start, "hook_leak": round(hook_leak, 2),
            "end": ys[-1], "cliffs": cliffs, "slide_per_unit": round(slide, 3), "said": said}
+    unmatched = bool(tr) and not said and any(c["at_seconds"] is None for c in cliffs)
     if as_json:
         print(json.dumps(out, indent=1, ensure_ascii=False))
         return
@@ -114,6 +120,9 @@ def main():
         print(f"    -{c['lost']:5.1f}%  at {where:>8}{tail}")
     if not cliffs:
         print("    none steeper than 0.8% - the loss is all slide, not moments")
+    if unmatched:
+        print("    (الترانسكريبت مش متوصل بالتلال: الـCSV بالنسب المئوية. زوّد --duration ثواني الفيديو.)")
+        print("    (Transcript not matched: CSV positions are percentages - pass --duration.)")
     print(f"\n  SLIDE / الانزلاق            {slide:.3f}% per unit across the middle")
     print("              a flat slide is pacing, not content. Cut the middle, do not rewrite it.\n")
 

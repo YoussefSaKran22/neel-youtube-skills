@@ -57,6 +57,8 @@ OPTIONAL = [
 
 KEYS = [q[0] for q in QUESTIONS] + [q[0] for q in OPTIONAL]
 MARK = re.compile(r"\{\{|\bTODO\b|\(مسودة\)")
+# The banner the shipped profile carries before anyone has configured it.
+PRISTINE = "الملف ده لسه مش متظبط"
 
 
 def read_answers(path):
@@ -166,10 +168,18 @@ def main():
         print(f"template not found: {TEMPLATE}")
         sys.exit(1)
     if os.path.exists(out_path) and "--force" not in a:
-        # An existing profile that is already filled is never overwritten by accident.
+        # An existing profile is never overwritten by accident: not a filled one, and not one that
+        # has already been written once. The shipped file carries the "not configured yet" banner,
+        # and that banner is the only version this tool is allowed to replace on its own.
         cur = check(out_path)
+        current = open(out_path, encoding="utf-8-sig", errors="replace").read()
         if cur["complete"]:
             print(f"\n  {out_path} مليان أصلًا. لو عايز تكتبه من الأول: --force\n")
+            sys.exit(0)
+        if PRISTINE not in current:
+            print(f"\n  {out_path} اتكتب قبل كده وفيه إجابات.")
+            print("  الإعداد بيكتب الملف من الأول، فلو كملت هتمسح اللي اتكتب.")
+            print("  عايز تكمل برضه؟ زوّد --force. عايز تعرف ناقص إيه؟ python3 tools/setup.py --check\n")
             sys.exit(0)
     if "--answers" in a:
         i = a.index("--answers")
@@ -179,6 +189,9 @@ def main():
         answers = read_answers(a[i + 1])
     else:
         answers = ask()
+    if not answers:
+        print("\n  مفيش ولا إجابة، فمفيش حاجة اتكتبت. الملف زي ما هو.\n")
+        sys.exit(0)
     text, missing = render(answers)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:

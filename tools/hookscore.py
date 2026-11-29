@@ -160,9 +160,13 @@ def main():
         lines = [a[i + 1]]
     elif a and os.path.exists(a[0]):
         lines = [l for l in read_text(a[0]).splitlines() if l.strip()]
+    elif a:
+        print(f"\n  الملف مش موجود: {a[0]}")
+        print(f"  File not found: {a[0]}\n")
+        sys.exit(1)
     else:
         print(__doc__)
-        sys.exit(1 if not a else 0)
+        sys.exit(1)
     if not lines:
         print("no hooks found in that file")
         sys.exit(1)

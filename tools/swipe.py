@@ -57,9 +57,19 @@ def main():
     if not files or not os.path.exists(files[0]):
         print(__doc__)
         sys.exit(1)
-    rows = json.loads(read_text(files[0]))
+    try:
+        rows = json.loads(read_text(files[0]))
+    except ValueError:
+        print(f"\n  الملف ده مش JSON سليم: {files[0]}")
+        print(f"  Not valid JSON: {files[0]}")
+        print("  المطلوب ليستة فيها الفيديوهات اللي جمعتها (قناة، عنوان، مشاهدات) — الشكل في --help\n")
+        sys.exit(1)
     if isinstance(rows, dict):
         rows = rows.get("videos", [])
+    if not isinstance(rows, list) or not rows:
+        print(f"\n  مفيش فيديوهات في الملف ده: {files[0]}")
+        print("  المطلوب ليستة [ {...}, {...} ] — شوف: python3 tools/swipe.py --help\n")
+        sys.exit(1)
     by = {}
     for r in rows:
         by.setdefault(r.get("channel", "?"), []).append(r)

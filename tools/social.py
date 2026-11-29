@@ -93,7 +93,8 @@ def main():
                           "posts": rows, "problems": bad}, indent=1, ensure_ascii=False))
         return
     kind = f"{len(items)} بوست" if thread else "بوست واحد"
-    print(f"\n  {files[0]}   {platform} ({what})   {kind}   الحد {limit} حرف\n")
+    label = {"x": "ثريد على X", "threads": "ثريد على Threads"}.get(platform, what) if thread else what
+    print(f"\n  {files[0]}   {platform} ({label})   {kind}   الحد {limit} حرف\n")
     for r in rows:
         mark = "x" if r["over"] else "ok"
         print(f"   {mark:<2} {r['n']:2d}. {r['chars']:>5} / {limit}   {r['first_line'][:60]}")
