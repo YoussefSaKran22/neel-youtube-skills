@@ -51,10 +51,31 @@ python3 tools/social.py --list
 4. اكتب **ثريد ٥–٨ بوستات**: الأول هوك، كل واحد بيقف لوحده، وآخر واحد فيه اللينك.
 5. شغّل `social.py` على كل حاجة، وصلّح الطويل.
 
+### ريمكس بالزوايا: فيديو ناجح ← نسخ جديدة
+
+الريمكس مش بس تقطيع الفيديو لفورمات. فيديو واحد نجح يقدر يطلع منه فيديوهات جديدة كاملة، كل واحدة
+بتواجه نفس المعلومة من زاوية مختلفة. الزوايا هي نفسها زوايا `skills/yt-ideas/SKILL.md`:
+
+| النسخة | الزاوية | مثال على فيديو «الطماطم كانت سامة» |
+| --- | --- | --- |
+| العكس | قلب الافتراض | «الأكل اللي بيتسمم منه الأغنياء زمان كان هو نفسه اللي بيمنع التسمم» |
+| الرقم | رقم حقيقي مش معقول | «كم طن طماطم بتاكلها مصر في السنة» |
+| الحاجة حوالينا | الحاضر مش الماضي | «ليه الطماطم في السوق شكلها مثالي وطعمها أقل» |
+| الحكاية | أصل حاجة عادية | «اسم الطماطم نفسه جاي منين» |
+| الحد الفاصل | أول أو آخر مرة | «أول واحد في أوروبا ياكل طماطم قدام الناس» |
+
+قواعد النسخة الجديدة:
+
+1. **هوك جديد مش هوك القديم.** النسخة التانية بتفشل لما بتفتح بنفس السطر اللي خلص.
+2. **معلومة واحدة على الأقل مش موجودة في الفيديو الأول.** وإلا ده إعادة نشر مش ريمكس.
+3. **المعلومة الجديدة بتتفحص زي أول مرة.** النجاح الأول مش مصدر للتاني.
+4. **راجع الصورة والعنوان** — النسخة اللي بتتفرّد في السوق هي اللي معاها تغليف مختلف، مش نفس
+   الثمبنيل بلون تاني.
+
 ### اللي تسلّمه
 
 التلات شورتس (بأول سطر ودرجته)، البوست، الثريد، ونتيجة فحص الطول. وسطر: إيه اللي محتاج تصميم زيادة
-(كابشن الشورت، الصورة المصغرة للبوست).
+(كابشن الشورت، الصورة المصغرة للبوست). ولو الطلب ريمكس بالزوايا: جدول النسخ بزواياها وهوك كل واحدة.
 
 ## English
 
@@ -62,7 +83,10 @@ One long video becomes three Shorts, one post and one thread, and each gets its 
 long-video line assumes context a new viewer does not have. The post is not a summary, it is the one
 sentence that makes someone click. In a thread every post must stand alone, because people meet it as
 a single screenshot. Check lengths with `social.py` (X 280, Threads 500, Telegram 4096, Instagram
-2200) and fact-check every number again before it leaves the video.
+2200) and fact-check every number again before it leaves the video. A successful video also remixes
+by angle: the same fact approached through the reversal, the implausible number, the thing under our
+noses, the origin story, or the first/last one - each version needs a new hook and at least one fact
+the first video did not carry.
 
 ## البوابة / The gate
 

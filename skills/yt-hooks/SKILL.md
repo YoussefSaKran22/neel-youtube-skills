@@ -56,7 +56,7 @@ python3 tools/hookscore.py --hook "هوك واحد"
 python3 tools/hookscore.py hooks.txt          # خمس هوكات مرتبين
 ```
 
-`hookgen` بيملا ١٩ قالب بالعامية بالحقيقة بتاعتك. القالب **خام**: بيتقرا بصوت عالي، وسيب منه اتنين،
+`hookgen` بيملا ٣٧ قالب بالعامية بالحقيقة بتاعتك. القالب **خام**: بيتقرا بصوت عالي، وسيب منه اتنين،
 ويتعاد كتابتهم بكلامك قبل التسجيل. القالب اللي بيتسلّم زي ما هو بيتسمع زي إعلان.
 
 `hookscore` بيقيس خمس خصائص (تحديد، مخاطبة، خسارة، فضول، اختصار) وبيقول أضعف واحدة فين. **درجة
@@ -84,7 +84,7 @@ python3 tools/hookscore.py hooks.txt          # خمس هوكات مرتبين
 ## English
 
 The hook is the first 15 seconds and it confirms the title, opens a question, and proves the payoff
-exists. 21 formulas live in `tools/hooks.json`; `hookgen.py` fills 19 Egyptian templates with your
+exists. 21 formulas live in `tools/hooks.json`; `hookgen.py` fills 37 Egyptian templates with your
 topic and fact, `hookscore.py` scores them. Templates are raw material: read aloud, keep two, rewrite
 in your own voice. Keep `--fact` to one short clause: the reveal, not the whole explanation; a long
 fact turns every template into a run-on. Never deliver one hook, never invent a number, never open

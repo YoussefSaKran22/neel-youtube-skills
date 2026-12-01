@@ -44,7 +44,7 @@
 | الملف | تستخدمه امتى | أقرب أداة |
 | --- | --- | --- |
 | `skills/yt-setup/SKILL.md` | أول مرة، أو الصوت مش مظبوط | `python3 tools/setup.py` |
-| `skills/yt-ideas/SKILL.md` | محتاج أفكار فيديوهات أو شورتس | `python3 tools/hookgen.py` |
+| `skills/yt-ideas/SKILL.md` | محتاج أفكار فيديوهات أو شورتس | `python3 tools/wowfacts.py` |
 | `skills/yt-hooks/SKILL.md` | عايز هوك، أو هوكك ضعيف | `python3 tools/hookscore.py` |
 | `skills/yt-script/SKILL.md` | عندك فكرة وعايز سكريبت | `python3 tools/scriptcheck.py` |
 | `skills/yt-storyboard/SKILL.md` | عندك سكريبت وعايز خطة تصوير وموشن | `python3 tools/storyboard.py` |
@@ -66,13 +66,14 @@
 
 ---
 
-## ٤. الأدوات (١٦) — كلها بايثون عادي، من غير أي مكتبة خارجية
+## ٤. الأدوات (١٧) — كلها بايثون عادي، من غير أي مكتبة خارجية
 
 ```bash
 python3 tools/doctor.py                             # فحص الحزمة قبل أي حاجة
 python3 tools/setup.py                              # الإعداد: ٧ أسئلة ← profile/voice.md
 python3 tools/setup.py --check                      # الملف ناقص ولا كامل
-python3 tools/hookgen.py --topic "..." --fact "..."  # هوكات من قوالب عربية
+python3 tools/hookgen.py --topic "..." --fact "..."  # هوكات من ٣٧ قالب عربي
+python3 tools/wowfacts.py --n 5                       # أفكار شورتس من بنك حقائق متأكد منها
 python3 tools/hookscore.py hooks.txt                # ترتيب الهوكات
 python3 tools/hookscore.py --hook "هوك واحد"
 python3 tools/title.py --title "..." --thumb "..."
@@ -117,7 +118,7 @@ python3 tools/verify.py                             # التحقق من SHA256SU
 
 A plain-Markdown YouTube skills pack for Arabic-speaking creators, any niche. Any AI agent can run
 it: read `AGENTS.md`, run the setup skill once to fill `profile/voice.md`, then the one
-`skills/yt-*/SKILL.md` you need. Twelve stdlib-only Python tools live in `tools/`; run them from the
+`skills/yt-*/SKILL.md` you need. Seventeen stdlib-only Python tools live in `tools/`; run them from the
 pack root. Nothing here publishes, nothing calls the network, nothing invents a number. Every
 writing skill reads `profile/voice.md` first and fact-checks numbers before delivery. Default output
 language is Arabic; English when asked. Every run ends with: **Ship it, or change it?**

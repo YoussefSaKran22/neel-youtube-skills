@@ -33,6 +33,19 @@ description: >-
 **قاعدة الصدمة الصادقة:** الصدمة مش في حجم الرقم، الصدمة في المسافة بين اللي الناس فاكره واللي
 حصل. لو الجملة مش هتخلي حد يقول «استنى، إيه؟»، الرقم مش صادم — هو بس كبير.
 
+### بنك الحقائق الجاهزة
+
+لو عايز أفكار شورتس بسرعة، فيه بنك جاهز في الحزمة: ٣٠ حقيقة صادمة متأكد منها في تلات مجالات
+(جسم الإنسان، الفضاء، التاريخ)، وكل حقيقة معاها الافتراض اللي بتكسره وهوك خام واسم مصدرها.
+
+```bash
+python3 tools/wowfacts.py --list            # المجالات والأعداد
+python3 tools/wowfacts.py --n 5             # ٥ أفكار مخلوطة
+python3 tools/wowfacts.py --domain space    # مجال واحد
+```
+
+المصدر مكتوب عشان يتفتح قبل النشر، مش عشان يتنسخ. اللي مش لاقي له مصدر حقيقي يفضل خارج السكريبت.
+
 ### بطاقة الفكرة
 
 كل فكرة تتكتب بالخمس حقول دول، وإلا هي مش فكرة، هي عنوان:
@@ -52,6 +65,7 @@ description: >-
 2. لكل فكرة، اكتب الهوك المقترح وشغّله:
    `python3 tools/hookgen.py --topic "..." --fact "..." --score`
    `python3 tools/hookscore.py --hook "..."`
+   (لو شغال من البنك: `python3 tools/wowfacts.py --n 5` وبعدين قيّم الهوكات بنفس الأداتين.)
 3. اعرضهم في جدول: الفكرة، الحقيقة، الافتراض، المصدر، والفورمات.
 4. سيب **٣** بس كبطاقات كاملة، وقول ليه هما دول.
 5. قول بصراحة: أنهي فكرة من العشرة مصدرها مش جاهز، وأنها محتاجة بحث قبل الكتابة.
@@ -72,7 +86,9 @@ An idea is not a topic: it has a fact and an assumption that fact breaks. Five a
 the implausible number, the thing under our noses, the origin of something ordinary, the last/first
 one). Honest shock lives in the gap between belief and fact, not in the size of a number. Write ten,
 score their hooks, hand back a table plus three full cards, and say which ones need a source before
-writing. Never ship an unverified fact because it is a good one.
+writing. Never ship an unverified fact because it is a good one. For fast Short ideas there is a
+bank of 30 verified shocking facts (`tools/wowfacts.py`): fact, broken assumption, raw hook, named
+source - the source is named so it gets opened, not copied.
 
 ## البوابة / The gate
 

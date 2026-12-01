@@ -66,7 +66,7 @@ python3 tools/hookgen.py --topic "الطماطم" --fact "الطماطم كان�
 
 ```
 
-  هوكات عن «الطماطم» — 6 من 19 قالب
+  هوكات عن «الطماطم» — 6 من 37 قالب
   ------------------------------------------------------------
 
    1. [السؤال]
@@ -86,7 +86,7 @@ python3 tools/hookgen.py --topic "الطماطم" --fact "الطماطم كان�
 
    6. [الأقوى]
       أغرب حاجة في الطماطم مش اللي في الصورة: الطماطم كانت بتتزرع زينة لأن الناس كانت فاكرة إنها سامة.
-  1 قالب محتاج رقم في الحقيقة، واتخطى (مفيش رقم في اللي كتبته).
+  2 قالب محتاج رقم في الحقيقة، واتخطى (مفيش رقم في اللي كتبته).
 
   دي خام، مش هوكات جاهزة. اقراها بصوت عالي، سيب اتنين، وأعد كتابتهم بكلامك.
   أي رقم في الحقيقة دي لازم يبقى معاه مصدر — شغّل tools/claims.py على السكريبت بعد كده.
@@ -407,6 +407,46 @@ python3 tools/claims.py samples/sample_script.md
   عايز جدول تملأه؟ زوّد --md
 ```
 
+## أفكار شورتس من بنك الحقائق
+
+```bash
+python3 tools/wowfacts.py --domain history --n 2
+python3 tools/wowfacts.py --list
+```
+
+```
+  body       جسم الإنسان  10 حقيقة
+  space      الفضاء       10 حقيقة
+  history    التاريخ      10 حقيقة
+
+  30 حقيقة في البنك كله.
+
+
+  2 فكرة شورت من بنك الحقائق الصادمة
+  ------------------------------------------------------------
+
+  1. [التاريخ]
+     الحقيقة:  أقدم جامعة لسه شغالة في العالم عربية: جامعة القرويين في فاس بالمغرب، أسستها امرأة اسمها فاطمة الفهرية سنة ٨٥٩ ميلادي — قبل أكسفورد بأكتر من ٢٠٠ سنة.
+     بتكسر:    الناس فاكرة إن أقدم جامعات العالم أوروبية، وإن التعليم العالي بدأ في أوروبا.
+     هوك خام:  أقدم جامعة في العالم لسه شغالة لحد النهارده، أسستها ست عربية قبل أكسفورد بقرنين.
+     المصدر:   UNESCO و Guinness World Records — جامعة القرويين
+     الفورمات: شورت
+
+  2. [التاريخ]
+     الحقيقة:  لما الهرم الأكبر اتبنى حوالي ٢٥٦٠ قبل الميلاد، كان لسه فيه ماموث عايش على جزيرة في سيبيريا — آخر ماموث مات حوالي ١٦٥٠ قبل الميلاد، يعني بعد الأهرامات.
+     بتكسر:    الناس فاكرة إن الماموث من عصر الديناصورات القديم، بعيد عن أي حضارة.
+     هوك خام:  الأهرامات اتبنت والماموث لسه بيجرى في الأرض — التاريخ اللي إنت فاكره مترتب غلط.
+     المصدر:   أبحاث جزيرة Wrangel — انقراض الماموث الأخير (Nature)
+     الفورمات: شورت
+
+  المصدر مكتوب عشان تفتحه قبل النشر — مصدر مكتوب مش مصدر متفحص.
+  الهوك خام: اقراه بصوت عالي وأعد كتابته بكلامك. وجربه على:
+    python3 tools/hookscore.py --hook "..."
+  وبعد ما تكتب السكريبت: python3 tools/claims.py script.md
+```
+
+مجال غلط بيطلع رسالة واضحة وexit 1، وخيار غلط بيطلع exit 2 زي باقي الأدوات.
+
 ## طول البوست
 
 ```bash
@@ -541,6 +581,7 @@ python3 tools/hookscore.py samples/sample_hooks.txt --json
 python3 tools/title.py samples/sample_titles.txt --json
 python3 tools/storyboard.py samples/sample_script.md --json
 python3 tools/claims.py samples/sample_script.md --json
+python3 tools/wowfacts.py --json
 python3 tools/social.py samples/sample_post.txt --platform x --json
 python3 tools/deadair.py samples/sample_transcript.srt --json
 python3 tools/chapters.py samples/sample_transcript.srt --json
@@ -559,6 +600,7 @@ python3 tools/swipe.py samples/sample_collected.json --json
 | `python3 tools/scriptcheck.py samples/sample_script.md --json` | json ok (8 مفتاح/عنصر) |
 | `python3 tools/seo.py samples/sample_post.txt --json` | json ok (9 مفتاح/عنصر) |
 | `python3 tools/claims.py samples/sample_script.md --json` | json ok (2 مفتاح/عنصر) |
+| `python3 tools/wowfacts.py --json` | json ok (3 مفتاح/عنصر) |
 | `python3 tools/social.py samples/sample_post.txt --platform x --json` | json ok (5 مفتاح/عنصر) |
 | `python3 tools/deadair.py samples/sample_transcript.srt --json` | json ok (5 مفتاح/عنصر) |
 | `python3 tools/chapters.py samples/sample_transcript.srt --json` | json ok (2 مفتاح/عنصر) |

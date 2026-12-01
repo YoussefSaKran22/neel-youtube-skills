@@ -498,6 +498,79 @@
   {
    "formula": "the-superlative",
    "tpl": "لو {topic} حاجة عادية، ليه محدش بيسأل عنها؟"
+  },
+  {
+   "formula": "someone-elses-result",
+   "tpl": "{fact} — ده مش كلام كتب، ده اللي حصل معاهم فعلاً."
+  },
+  {
+   "formula": "i-tried-it",
+   "tpl": "قررت أجرب {topic} بنفسي، وطلع {fact}."
+  },
+  {
+   "formula": "the-stack",
+   "tpl": "مش حاجة واحدة اللي بتعمل الفرق في {topic} — تلات حاجات صغيرين، أولهم {fact}."
+  },
+  {
+   "formula": "the-deadline",
+   "tpl": "لو لسه مأجل قرارك في {topic}: {fact} — والموضوع له معاد."
+  },
+  {
+   "formula": "the-mistake",
+   "tpl": "أكبر غلطة بيعملها الناس في {topic}؟ إنهم يعدّوا على {fact} من غير ما ياخدوا بالهم."
+  },
+  {
+   "formula": "the-superlative",
+   "tpl": "أغرب حاجة ممكن تعرفها النهارده عن {topic}: {fact}."
+  },
+  {
+   "formula": "the-reveal",
+   "tpl": "{fact}. خليك معايا، اللي جاي أغرب."
+  },
+  {
+   "formula": "contrarian-flip",
+   "tpl": "لو فاكر {topic} زي ما الناس بتقول، {fact} هيغيّر رأيك."
+  },
+  {
+   "formula": "the-warning",
+   "tpl": "بلاش تقرب من {topic} قبل ما تسمع دي: {fact}."
+  },
+  {
+   "formula": "the-list",
+   "tpl": "تلات حقايق عن {topic} محدش قالهالك، وأولهم {fact}."
+  },
+  {
+   "formula": "the-impossible",
+   "tpl": "{fact}. أعرف إن ده شكله مستحيل يتصدق، بس الأرقام موجودة.",
+   "needs": "number"
+  },
+  {
+   "formula": "the-origin",
+   "tpl": "{topic} مبدأش زي ما إنت فاكر — بدايته الحقيقية: {fact}."
+  },
+  {
+   "formula": "the-comparison",
+   "tpl": "الفرق بين {topic} زمان ودلوقتي؟ {fact}."
+  },
+  {
+   "formula": "the-insider",
+   "tpl": "اللي بيشتغلوا في {topic} عارفين حاجة إنت لسه مسمعتهاش: {fact}."
+  },
+  {
+   "formula": "the-direct-address",
+   "tpl": "إنت بالذات اللي بتتفرج دلوقتي: {fact}."
+  },
+  {
+   "formula": "the-before-after",
+   "tpl": "{fact} — دي النقطة اللي {topic} اتقلب بعدها."
+  },
+  {
+   "formula": "the-teardown",
+   "tpl": "هفكك لك {topic} حتة حتة، وأول حتة هي اللي محدش بيتكلم عنها: {fact}."
+  },
+  {
+   "formula": "the-question",
+   "tpl": "إيه اللي بيحصل لو {topic}؟ {fact}، وده لسه البداية."
   }
  ],
  "templates_ar_note": "قوالب هوك بالعامية المصرية، بتتملا بـ --topic و --fact في tools/hookgen.py. القالب خام: بيتقرا بصوت عالي ويتعاد كتابته بكلام صاحب القناة قبل التسجيل."
