@@ -78,19 +78,20 @@ neel-youtube-skills/
 │   ├── voice.md              صوت قناتك — بيتكتب في الإعداد
 │   ├── voice.template.md     القالب اللي الإعداد بيستخدمه
 │   └── voice.example.md      مثال مليان، عشان تشوف الشكل
-├── skills/                   ١٧ مهارة، كل واحدة SKILL.md
-├── tools/                    ١٧ سكربت + hooks.json + wowfacts.json + ytcommon.py
+├── skills/                   ١٨ مهارة، كل واحدة SKILL.md
+├── tools/                    ١٨ سكربت + hooks.json + wowfacts.json + ytcommon.py
 └── samples/                  أمثلة عربية + سجل الاختبارات
 ```
 
 ---
 
-## المهارات الـ ١٧
+## المهارات الـ ١٨
 
 | الملف | بيعمل إيه | تقوله إيه |
 | --- | --- | --- |
 | `yt-setup` | ٧ أسئلة ← ملف أسلوبك | «ظبّط الحزمة» |
 | `yt-ideas` | ١٠ أفكار فيديو/شورت، منها «حقائق صادمة»، وبنك ٣٠ حقيقة متأكد منها | «عايز أفكار» |
+| `yt-factfinder` | حقيقة جديدة كل مرة من مصدر موثوق، من غير تكرار، وبتتسجل (لوكيل بيدوّر على النت) | «هات حقيقة جديدة» |
 | `yt-hooks` | ٥ هوكات من ٢١ فورمة، بقوالب عربية | «عايز هوك» |
 | `yt-script` | سكريبت كامل بعلامات الإيقاع | «اكتبلي سكريبت» |
 | `yt-storyboard` | سكريبت ← ستوري بورد: لقطة، موشن، نص على الشاشة | «اعملي ستوري بورد» |
@@ -111,7 +112,7 @@ neel-youtube-skills/
 
 ---
 
-## الأدوات الـ ١٧
+## الأدوات الـ ١٨
 
 كلها بايثون قياسي، من غير أي مكتبة خارجية، من غير اتصال بالنت، من غير `eval` ولا `exec`، ومن غير
 أي تشفير أو ضغط للكود. تقدر تقراها سطر سطر.
@@ -122,6 +123,7 @@ python3 tools/setup.py                               # الإعداد
 python3 tools/setup.py --check                       # ملف الأسلوب كامل ولا ناقص
 python3 tools/hookgen.py --topic "النوم" --fact "المخ بيغسل نفسه وأنت نايم"
 python3 tools/wowfacts.py --n 5                        # أفكار شورتس من بنك حقائق متأكد منها
+python3 tools/factlog.py check --fact "..." --source URL  # الحقيقة اتستخدمت قبل كده؟ (add بعد القبول)
 python3 tools/hookscore.py hooks.txt                 # ٥ خصائص لكل هوك + حكم
 python3 tools/title.py --title "..." --thumb "..."   # فحص العنوان والصورة مع بعض
 python3 tools/storyboard.py script.md                # سكريبت ← ستوري بورد

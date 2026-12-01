@@ -21,7 +21,7 @@
 
 ---
 
-## ٢. القواعد السبع اللي مش قابلة للنقاش
+## ٢. القواعد الثمانية اللي مش قابلة للنقاش
 
 1. **الإعداد الأول.** اقرأ `profile/voice.md`. لو فيه `{{` أو `TODO` أو `(مسودة)`، الملف لسه مش
    متظبط: امشي على `skills/yt-setup/SKILL.md` واسأل صاحب القناة أسئلته قبل أي شغل كتابة. متخمّنش
@@ -36,15 +36,21 @@
 6. **اللغة طبيعية.** عامية زي ما الناس بتتكلم، مش فصحى مدرسية ولا ترجمة حرفية من الإنجليزي. الفصحى
    مكانها العنوان والوصف والمصطلح العلمي الدقيق.
 7. **آخر سطر في كل تشغيل سؤال واحد:** «ننزله ولا نعدل؟» — بالإنجليزي: "Ship it, or change it?"
+8. **طازة كل مرة.** المحتوى (حقائق، أفكار، هوكات، عناوين) بيتولّد بالذكاء الاصطناعي وبالبحث الحي
+   في كل تشغيل، مش بيتسحب من قايمة ثابتة. السكربتات بتتحقق وبتفتكر بس: `tools/factlog.py`
+   بيمنع التكرار، و`hookscore.py` و`claims.py` بيفحصوا. حقيقة جديدة = مصدر موثوق اتفتح فعلًا
+   (`skills/yt-factfinder/SKILL.md`). البنك والقوالب الجاهزة احتياطي بس، لو مفيش وكيل بيدوّر.
+   لو وكيلك مش بيقدر يدوّر على النت قول كده، ومتألفش.
 
 ---
 
-## ٣. المهارات (١٧) — امتى تستخدم إيه
+## ٣. المهارات (١٨) — امتى تستخدم إيه
 
 | الملف | تستخدمه امتى | أقرب أداة |
 | --- | --- | --- |
 | `skills/yt-setup/SKILL.md` | أول مرة، أو الصوت مش مظبوط | `python3 tools/setup.py` |
 | `skills/yt-ideas/SKILL.md` | محتاج أفكار فيديوهات أو شورتس | `python3 tools/wowfacts.py` |
+| `skills/yt-factfinder/SKILL.md` | عايز حقيقة جديدة كل مرة، بمصدر، من غير تكرار (محتاجة وكيل بيدوّر على النت) | `python3 tools/factlog.py check` |
 | `skills/yt-hooks/SKILL.md` | عايز هوك، أو هوكك ضعيف | `python3 tools/hookscore.py` |
 | `skills/yt-script/SKILL.md` | عندك فكرة وعايز سكريبت | `python3 tools/scriptcheck.py` |
 | `skills/yt-storyboard/SKILL.md` | عندك سكريبت وعايز خطة تصوير وموشن | `python3 tools/storyboard.py` |
@@ -66,7 +72,7 @@
 
 ---
 
-## ٤. الأدوات (١٧) — كلها بايثون عادي، من غير أي مكتبة خارجية
+## ٤. الأدوات (١٨) — كلها بايثون عادي، من غير أي مكتبة خارجية
 
 ```bash
 python3 tools/doctor.py                             # فحص الحزمة قبل أي حاجة
@@ -74,6 +80,8 @@ python3 tools/setup.py                              # الإعداد: ٧ أسئ�
 python3 tools/setup.py --check                      # الملف ناقص ولا كامل
 python3 tools/hookgen.py --topic "..." --fact "..."  # هوكات من ٣٧ قالب عربي
 python3 tools/wowfacts.py --n 5                       # أفكار شورتس من بنك حقائق متأكد منها
+python3 tools/factlog.py check --fact "..." --source URL  # الحقيقة اتستخدمت قبل كده؟
+python3 tools/factlog.py add --fact "..." --source URL    # سجّلها بعد ما صاحب القناة يقبلها
 python3 tools/hookscore.py hooks.txt                # ترتيب الهوكات
 python3 tools/hookscore.py --hook "هوك واحد"
 python3 tools/title.py --title "..." --thumb "..."
@@ -118,7 +126,7 @@ python3 tools/verify.py                             # التحقق من SHA256SU
 
 A plain-Markdown YouTube skills pack for Arabic-speaking creators, any niche. Any AI agent can run
 it: read `AGENTS.md`, run the setup skill once to fill `profile/voice.md`, then the one
-`skills/yt-*/SKILL.md` you need. Seventeen stdlib-only Python tools live in `tools/`; run them from the
+`skills/yt-*/SKILL.md` you need. Eighteen stdlib-only Python tools live in `tools/`; run them from the
 pack root. Nothing here publishes, nothing calls the network, nothing invents a number. Every
 writing skill reads `profile/voice.md` first and fact-checks numbers before delivery. Default output
 language is Arabic; English when asked. Every run ends with: **Ship it, or change it?**

@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+profile/used-facts.json
+profile/used-facts.json.tmp
