@@ -4,12 +4,13 @@
     python3 tools/doctor.py
     python3 tools/doctor.py --json
 
-Run this first when something feels broken. It answers five questions and nothing else:
+Run this first when something feels broken. It answers six questions and nothing else:
 
   PYTHON    is this Python 3.8 or newer
   FILES     is every file the pack ships still the file it shipped - every hash in SHA256SUMS
   PROFILE   is profile/voice.md filled in, or still the shipped placeholder
   CODE      does every tool import cleanly, with no missing file and no syntax error
+  TEAM      are all eight agent role files and the team contract still in agents/
   DATA      does tools/hooks.json parse, and does it still hold 21 formulas and 19 Arabic templates
 
 It does not run the tools on your files, and it does not judge your channel. When it says something
@@ -77,6 +78,25 @@ def check_files():
     return "ok", f"{ok_count} ملف سليم، ولا واحد اتغير", ""
 
 
+TEAM_FILES = ("TEAM.md", "memory.md", "manager.md", "researcher.md", "verifier.md",
+              "hook-writer.md", "script-writer.md", "storyboard-director.md",
+              "quality-reviewer.md", "publisher.md")
+
+
+def check_team():
+    """The team is plain text. A missing role file leaves a hole in the pipeline."""
+    d = os.path.join(ROOT, "agents")
+    if not os.path.isdir(d):
+        return "fail", "مفيش فولدر agents", "نزّل الحزمة تاني من المستودع."
+    missing = [f for f in TEAM_FILES if not os.path.exists(os.path.join(d, f))]
+    if missing:
+        return "fail", "ناقص: " + "، ".join(missing), "نزّل الحزمة تاني — ملف اتشال."
+    thin = [f for f in TEAM_FILES if os.path.getsize(os.path.join(d, f)) < 200]
+    if thin:
+        return "fail", "ملفات فاضية: " + "، ".join(thin), "نزّل الحزمة تاني — ملف اتفضّى."
+    return "ok", f"{len(TEAM_FILES)} ملف فريق، كلهم موجودين", ""
+
+
 def check_profile():
     """A placeholder profile is not a broken pack: it is a pack nobody has set up yet."""
     try:
@@ -125,6 +145,7 @@ def main():
     as_json = "--json" in sys.argv[1:]
     checks = []
     for key, ar, fn in (("PYTHON", "بايثون", check_python), ("FILES", "الملفات", check_files),
+                        ("TEAM", "الفريق", check_team),
                         ("PROFILE", "صوت القناة", check_profile), ("CODE", "الأدوات", check_code),
                         ("DATA", "القوالب", check_data)):
         try:

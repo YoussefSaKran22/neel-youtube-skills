@@ -122,6 +122,19 @@ python3 tools/verify.py                             # التحقق من SHA256SU
 
 ---
 
+## ٧. الفريق — `agents/` (٨ وكلاء)
+
+الحزمة دي بتشتغل بمهارة واحدة في المرة. لو عايز شغل متسلسل بحكم مكتوب على كل خطوة، فيه فريق جاهز:
+`agents/TEAM.md` هو العقد (ترتيب المراحل، بطاقة التسليم، قاعدة الرجوع، الذاكرة)، و٨ ملفات أدوار
+جانبه: `manager`، `researcher`، `verifier`، `hook-writer`، `script-writer`، `storyboard-director`،
+`quality-reviewer`، `publisher`.
+
+- **اقرأه قبل أي مهمة كاملة.** `agents/TEAM.md` الأول، وبعده `agents/memory.md` (عشان مفيش تكرار).
+- **كل وكيل بياخد ملفه + `profile/voice.md` + `agents/memory.md` + بطاقة التسليم بتاعته.**
+- **مفيش مخرج من غير بطاقة تسليم**، ومفيش قبول من غير `PASS` مكتوب.
+- **القواعد الثمانية فوق بتتطبق على كل وكيل**، ومفيش وكيل بيقبل شغل نفسه.
+- **مفيش نشر** — الفريق بيجهّز، وصاحب القناة بينشر.
+
 ## English (same rules, short)
 
 A plain-Markdown YouTube skills pack for Arabic-speaking creators, any niche. Any AI agent can run

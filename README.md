@@ -1,6 +1,6 @@
 # نيل — حزمة مهارات يوتيوب بالعربي
 
-الإصدار ٢٫٠ — ٢٩ نوفمبر ٢٠٢٦
+الإصدار ٢٫١ — ٤ ديسمبر ٢٠٢٦
 
 ملفات نصية بتخلي أي وكيل ذكاء اصطناعي يشتغل معاك على قناتك: أفكار، هوكات، سكريبت، ستوري بورد،
 عنوان وصورة مصغرة، شورتس، بوست وثريد، وصف ووسوم، ردود على الكومنتات، خطة، وتدقيق للقناة.
@@ -12,6 +12,10 @@
 مش متظبطة على قناة حد. أول ما تفتحها، بتسألك ٧ أسئلة بسيطة، وبتكتب ملف أسلوبك إنت.
 
 **بتكتب، ومبتنشرش.** كل مخرج بينتهي ببلوك جاهز للنسخ وسؤال: ننزله ولا نعدل؟
+
+**فيه كمان فريق.** ٨ وكلاء بملفاتهم في `agents/`: مدير، صائد حقائق، مدقق، كاتب هوك، كاتب سكريبت،
+مخرج ستوري بورد، مراجع جودة، خبير نشر — بينهم بطاقة تسليم مكتوبة، وذاكرة مشتركة، وقاعدة رجوع لما
+الشغل يبقى ضعيف. التفاصيل في قسم «الفريق» تحت.
 
 ---
 
@@ -78,12 +82,53 @@ neel-youtube-skills/
 │   ├── voice.md              صوت قناتك — بيتكتب في الإعداد
 │   ├── voice.template.md     القالب اللي الإعداد بيستخدمه
 │   └── voice.example.md      مثال مليان، عشان تشوف الشكل
+├── agents/                   الفريق: ٨ وكلاء + TEAM.md + memory.md + work/
 ├── skills/                   ١٨ مهارة، كل واحدة SKILL.md
 ├── tools/                    ١٨ سكربت + hooks.json + wowfacts.json + ytcommon.py
 └── samples/                  أمثلة عربية + سجل الاختبارات
 ```
 
 ---
+
+## الفريق — ٨ وكلاء على نفس الحزمة
+
+مهارة واحدة بتعمل حاجة واحدة. الفريق بيشغّل المهارات ورا بعض بنظام: كل وكيل بياخد شغل اللي قبله
+ببطاقة مكتوبة، وبيسلّمه ببطاقة، واللي بعده بيقبله أو يرفضه بأسباب مرقّمة. المكسب مش «وكلاء أكتر» —
+المكسب إن الغلط بيتقفل قبل ما يوصلك، مش بعد ما تنشر.
+
+| الملف | الدور | بيعمل إيه |
+| --- | --- | --- |
+| `agents/TEAM.md` | العقد | ترتيب المراحل، شكل بطاقة التسليم، قاعدة الرجوع، الذاكرة، ملف المهمة |
+| `agents/manager.md` | المدير | يستقبل طلبك، يتأكد إن الصوت متظبط والموضوع جديد، يكتب البريف، يوزّع، ويقفل |
+| `agents/researcher.md` | صائد الحقائق | حقيقة جديدة كل مرة، بمصدر اتفتح، ومن غير تكرار |
+| `agents/verifier.md` | المدقق | بوابة المصادر: كل رقم وراه مصدر يطابقه، وإلا يرجع |
+| `agents/hook-writer.md` | كاتب الهوك | ٥ هوكات من ٢١ فورمة، متقيّمين، واتنين مختارين |
+| `agents/script-writer.md` | كاتب السكريبت | سكريبت بصوت القناة، بعلامات إيقاع، من غير حقيقة جديدة |
+| `agents/storyboard-director.md` | مخرج الستوري بورد | لقطة لكل بيت: صورة، موشن، نص على الشاشة، أصل، توقيت |
+| `agents/quality-reviewer.md` | مراجع الجودة | ٦ محاور بدرجات، ويرجّع الشغل لوكيل واحد بالاسم |
+| `agents/publisher.md` | خبير النشر | عنوان، صورة مصغرة، وصف، وسوم، هاشتاجات، شابترز |
+| `agents/memory.md` | الذاكرة | حقائق اتستخدمت، هوكات اشتغلت، مواضيع اتعملت، زوايا اترفضت |
+| `agents/work/TEMPLATE.md` | ملف المهمة | انسخه لكل فيديو، وكل مرحلة بتكتب مخرجها فيه |
+
+### تشغيله في ٥ خطوات (لغير المبرمجين)
+
+1. نزّل الحزمة وفكّها، زي ما فوق.
+2. اتأكد إن صوت القناة متظبط: `python3 tools/setup.py --check` (لازم يقول «جاهز»).
+3. افتح وكيلك، والزق في أول رسالة: `AGENTS.md` + `agents/TEAM.md` + `agents/memory.md` +
+   الملفات الثمانية اللي في `agents/` + `profile/voice.md`.
+   (لو وكيلك بيقرا الفولدر بنفسه، قوله: «اقرا `AGENTS.md` و`agents/TEAM.md` وامشي عليهم».)
+4. اكتب طلبك عادي: «اعمل فيديو عن …» أو «شورت عن …».
+5. اقرا اللي رجع. آخر سطر دايمًا: **ننزله ولا نعدل؟**
+
+### لو عندك أكتر من وكيل
+
+كل وكيل بياخد ملفه + `profile/voice.md` + `agents/memory.md` + بطاقة التسليم بتاعته، مش محتاج
+أكتر. اللي يتوازى: خبير النشر مع مخرج الستوري بورد بعد ما السكريبت يتقفل. اللي مينفعش يتوازى:
+كاتب الهوك مش بيبدأ قبل ما الحقائق تعدّي المدقق.
+
+### الفريق مش بيعمل إيه
+
+مش بيصوّر، مش بيمنتج، ومش بينشر. بيكتب، وبيدقّق، وبيسلّم، وسؤال النشر ليك.
 
 ## المهارات الـ ١٨
 
@@ -195,8 +240,15 @@ MIT. استخدم وعدّل وانشر — بشرط تفضل شايل إشعا�
 ## English
 
 An Arabic (Egyptian colloquial + simplified MSA) and English YouTube skills pack for any
-Arabic-speaking creator, any niche. Plain Markdown plus sixteen stdlib-only Python tools, so any AI
+Arabic-speaking creator, any niche. Plain Markdown plus eighteen stdlib-only Python tools, so any AI
 agent can run it. Start with `skills/yt-setup/SKILL.md`: seven questions write your own
 `profile/voice.md`. Then ask your agent for the skill you need. It writes; you publish. Nothing
 calls the network, nothing invents a number, and every run ends with "Ship it, or change it?".
 MIT, with the original project's notice preserved in `LICENSE` and `NOTICE.md`.
+
+It also ships a team: eight role prompts in `agents/` (manager, researcher, verifier, hook writer,
+script writer, storyboard director, quality reviewer, publisher) with a written contract in
+`agents/TEAM.md` - stage order, a handoff card every agent returns, a review verdict that sends work
+back to one named agent with numbered fixes, a shared `agents/memory.md` so nothing repeats, and one
+task file per video. One agent can play all eight roles in order; several agents can run the parallel
+stages. Nothing in the team publishes.
