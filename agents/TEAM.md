@@ -49,7 +49,7 @@
 
 | # | المرحلة | الوكيل | بياخد إيه | بيرجّع إيه | البوابة |
 | --- | --- | --- | --- | --- | --- |
-| ١ | البريف | `manager.md` | طلب صاحب القناة + `voice.md` + `memory.md` | brief: موضوع، فورمات، زاوية، المطلوب في الآخر | الإعداد متظبط، والموضوع مش مكرر |
+| ١ | البريف | `manager.md` | طلب صاحب القناة + `voice.md` + `memory.md` | brief: موضوع، فورمات، زاوية، وضع البحث (browse / no-browse بعد فحص فتح رابط فعلي)، المطلوب في الآخر | الإعداد متظبط، والموضوع مش مكرر |
 | ٢ | صيد الحقائق | `researcher.md` | البريف | ٣–٥ مرشحين، و١–٣ بطاقات حقيقة بمصادرها | مفيش حقيقة من غير رابط اتفتح |
 | ٣ | تدقيق الحقائق | `verifier.md` | بطاقات الحقائق | PASS، أو REJECT، أو NEEDS_DEEPER_SEARCH (رجوع للباحث، جولتين بالكتير) بأسباب مرقّمة | كل رقم وراه مصدر يطابقه |
 | ٤ | الهوك | `hook-writer.md` | الحقائق اللي عدّت | ٥ هوكات متقيّمين، واتنين مختارين | مفيش رقم في الهوك من غير مصدر |
@@ -160,6 +160,9 @@ reread:                          # الملفات اللي الوكيل يرجع
 4. **المصدر المدفوع** بيتكتب «مؤقت» وماينفعش يتعامل كحقيقة معتمدة (`verifier.md`).
 5. **الحقيقة اللي اترفضت بعد الجولتين** بتتشال أو الجملة تتكتب من غير الرقم، ومعاها ملاحظة
    بإيه اللي اتجرّب، عشان ماحدش يعيد نفس البحث.
+6. **وضع من غير تصفح:** لو المدير سجّل `no-browse` في البريف، مفيش بحث أعمق بيتعمل (مفيش تصفح). الباحث
+   بيسلّم `NEEDS_SOURCE` أو بيطلب الرابط/النص من صاحب القناة، والمدقق مابيعدّيش `PASS` لحقيقة مصدرها ما اتفتحش.
+   لما الصاحب يبعت رابط أو نص، بتبدأ الجولة ١ والسقف (جولتين) زي ما هو.
 
 ## ٦. الذاكرة المشتركة — `agents/memory.md`
 
@@ -217,3 +220,8 @@ researcher with a specific instruction of where to look and is not dropped. NO_S
 for claims that were properly searched and are genuinely absent. Maximum two research rounds per fact,
 then reject with a note of what was tried. Numbers, percentages, dates and named studies must come
 from the primary source itself (tables, figures, results), not abstracts or summaries.
+
+Browsing: the manager first tests that the running agent can really open a URL and records browse or
+no-browse in the brief. In no-browse mode the researcher returns NEEDS_SOURCE or asks the owner for a link
+or text, the verifier never passes a fact whose source was not opened, and the two-round cap starts when the
+owner supplies a link or text.

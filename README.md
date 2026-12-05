@@ -1,6 +1,6 @@
 # نيل — حزمة مهارات يوتيوب بالعربي
 
-الإصدار ٢٫٢ — ٥ ديسمبر ٢٠٢٦
+الإصدار ٢٫٣ — ٥ ديسمبر ٢٠٢٦
 
 ملفات نصية بتخلي أي وكيل ذكاء اصطناعي يشتغل معاك على قناتك: أفكار، هوكات، سكريبت، ستوري بورد،
 عنوان وصورة مصغرة، شورتس، بوست وثريد، وصف ووسوم، ردود على الكومنتات، خطة، وتدقيق للقناة.
@@ -130,6 +130,21 @@ neel-youtube-skills/
 
 مش بيصوّر، مش بيمنتج، ومش بينشر. بيكتب، وبيدقّق، وبيسلّم، وسؤال النشر ليك.
 
+## لازم الوكيل يقدر يتصفح النت
+
+الفريق مبني على إن الباحث والمدقق **يفتحوا المصدر فعلًا** ويقروا منه الرقم ومكانه (جدول/شكل/صفحة).
+ده معناه إن الوكيل اللي بتشغّل بيه الفريق لازم يقدر يفتح روابط.
+
+- **بيتصفح (غالبًا، لو ميزة البحث أو الإنترنت مفعّلة عندك):** وكلاء الذكاء الاصطناعي اللي معاهم بحث
+  ويب أو أداة فتح صفحات، زي Claude و ChatGPT و Gemini و Perplexity، ووكلاء البرمجة اللي بيشتغلوا
+  بإنترنت (Claude Code و Codex و Cursor)، وInstinct. اتأكد إن الميزة شغالة في إعدادك.
+- **مبيتصفحش:** نموذج بيشتغل على جهازك من غير نت، أو شات بحث الويب فيه مقفول، أو وكيل بيشتغل
+  في صندوق من غير إنترنت.
+
+أول حاجة المدير بيعملها في كل مهمة إنه **يفتح رابط حقيقي** عشان يتأكد. لو مقدرش، الفريق بيشتغل في
+**وضع من غير تصفح**: الباحث **مبيألفش** حقيقة ولا رقم ولا رابط. بيطلب منك الرابط أو النص، أو بيسلّم
+الحقيقة بعلامة `NEEDS_SOURCE`، وهي مبتدخلش السكريبت. يعني الوضع ده بيوقف، مش بيخمّن.
+
 ## المهارات الـ ١٨
 
 | الملف | بيعمل إيه | تقوله إيه |
@@ -252,3 +267,13 @@ script writer, storyboard director, quality reviewer, publisher) with a written 
 back to one named agent with numbered fixes, a shared `agents/memory.md` so nothing repeats, and one
 task file per video. One agent can play all eight roles in order; several agents can run the parallel
 stages. Nothing in the team publishes.
+
+### Browsing
+
+The team needs an AI that can really open web pages: it reads the number and its location (table, figure,
+page) in the primary source. Agents with web search or page fetching turned on (Claude, ChatGPT, Gemini,
+Perplexity, coding agents with internet access such as Claude Code, Codex and Cursor, and Instinct) work.
+An offline local model, a chat with web search off, or an agent in a sandbox without internet does not. The
+manager's first step in every run is to open one real URL to prove it. If that fails the run switches to
+no-browse mode: the researcher never invents a fact, number or source. It asks you for the link or the
+text, or returns the fact marked NEEDS_SOURCE, which never reaches the script. It stops instead of guessing.

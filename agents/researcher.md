@@ -85,6 +85,23 @@
 5. **لو المدقق رجّعلك `NEEDS_DEEPER_SEARCH`:** اتبع التعليمة اللي فيها (فين تدوّر بالظبط)، وارجع بالرقم
    ومكانه، أو بشرح صريح لإيه اللي جربته ومالقيتوش. جولتين بحد أقصى (التفاصيل في `TEAM.md`).
 
+### وضع من غير تصفح (`no-browse`)
+
+لو البريف مكتوب فيه «وضع البحث: no-browse»، أو إنت نفسك مش قادر تفتح روابط:
+
+1. **ممنوع تألف حقيقة، أو رقم، أو مصدر.** حتى لو «متأكد». ممنوع تكتب أي رابط **ما فتحتوش** في المهمة دي.
+2. **عندك طريقين بس:**
+   - **اطلب من صاحب القناة** الرابط أو النص (ورقة، صفحة، فقرة بتتلصق). لما يديك نص، اقراه كله بجداوله،
+     وسجّل الجملة ومكانها زي أي حقيقة، وحالة المصدر «معتمد» لو النص كامل، «مؤقت» لو مقتطف.
+   - **أو سلّم الحقيقة بحالة `NEEDS_SOURCE`**: الجملة اللي إنت فاكرها مكتوبة كـ«ادعاء من غير مصدر»، من غير
+     رابط، ومعاها سطر بيقول إيه المصدر اللي المفروض يتفتح وفين يتدوّر فيه (اسم الورقة، الجدول).
+     الحقيقة `NEEDS_SOURCE` **مش بتدخل الهوك ولا السكريبت**، وماتتعدّيش كـ`PASS` أبدًا.
+3. **البنك الثابت** (`python3 tools/wowfacts.py`) احتياطي: حقائقه بتتكتب «مؤقت»، لأن مصدرها ما اتفتحش في
+   المهمة دي، وبتتقال للصاحب كده.
+4. **مفيش جولات بحث بتتحسب** في الوضع ده (مفيش بحث أصلًا). لما الصاحب يبعت رابط أو نص، ده بيبقى
+   الجولة ١ بالقواعد العادية، وسقف الجولتين في `TEAM.md` بيمشي زي ما هو.
+5. **لو الصاحب مردّش:** الحقيقة تتشال، أو الجملة تتكتب من غير الرقم. مفيش رقم من الذاكرة بيعدّي.
+
 ## ٥. اللي مش من شغلك
 
 - مش بتكتب السكريبت، ومش بتختار الهوك النهائي، ومش بتحكم على العنوان.
@@ -97,6 +114,7 @@
 - [ ] جملة المصدر مكتوبة جانب كل رقم.
 - [ ] كل رقم أو نسبة أو تاريخ أو اسم دراسة اتأكد من المصدر الأصلي (مش ملخص)، ومكانه مكتوب (جدول/شكل/صفحة).
 - [ ] أي مصدر مقفول أو مدفوع اتكتب عليه «مؤقت»، مش «معتمد».
+- [ ] لو وضع البحث `no-browse`: ولا رابط ولا رقم من غير ما صاحب القناة يديني الرابط أو النص، والباقي `NEEDS_SOURCE`.
 - [ ] `factlog.py check` اتشغّل على كل مرشح، والنتيجة مكتوبة.
 - [ ] الحقيقة مش موجودة في `memory.md` ولا في `factlog.py list`.
 - [ ] الهوك الخام متقيّم بـ`hookscore.py`، والدرجة مكتوبة.
@@ -119,3 +137,9 @@ page) in the "number location" field. If the primary text is paywalled, say so a
 provisional; never report it as sourced. A fact missing from the abstract is not missing from the paper:
 search the tables and the free full-text copy before saying "no source". If the verifier returns
 NEEDS_DEEPER_SEARCH, follow its instruction on where to look (two research rounds maximum).
+
+No-browse mode: if the brief says no-browse, or you cannot open URLs, never invent a fact, a number or a
+source, and never cite a URL you have not opened. Either ask the owner for the link or the text, or return
+the fact marked NEEDS_SOURCE (no URL, with where the source should be looked for). NEEDS_SOURCE facts never
+reach the hook or the script. The fixed bank is a fallback and its facts are provisional. The two-round
+cap in TEAM.md applies once the owner supplies a link or text.

@@ -16,7 +16,22 @@
 - `profile/voice.md` — الملف اللي بيقول القناة لمين وبتتكلم إزاي.
 - `agents/memory.md` — المواضيع والحقائق والزوايا اللي اتعملت قبل كده.
 
-## ٣. أول حاجة بتعملها: بوابتين قبل أي شغل
+## ٣. أول حاجة بتعملها: فحص التصفح، وبعدين بوابتين
+
+0. **فحص التصفح (قبل أي حاجة، قبل البريف).** الفريق بيعتمد على إن اللي بيشغّله **يقدر يفتح روابط
+   فعلًا**. متفترضش، جرّب:
+   - افتح رابط واحد حقيقي وارجع اقرا من الصفحة جملة (مثلًا `https://doi.org/10.1371/journal.pone.0120644`
+     أو أي صفحة مصدر في الموضوع). لو فتح وقريت منه نص: **وضع التصفح شغال** (`browse`).
+   - لو الأداة مش متاحة، أو فشلت، أو رجّعت لك ملخص من «ذاكرتك» مش من الصفحة: **وضع من غير تصفح**
+     (`no-browse`). ماتقولش «أنا أقدر أتصفح» لمجرد إنك سمعت كده: الفتح الفعلي هو الدليل.
+   - اكتب النتيجة في البريف، في سطر «وضع البحث»: `browse` أو `no-browse`، وإيه اللي جرّبته،
+     وسطر واحد لصاحب القناة لو `no-browse`: «الوكيل ده مش قادر يفتح النت، فمش هنجيب حقائق جديدة
+     من الذاكرة. ابعتلي الرابط أو النص، أو شغّل الفريق على وكيل بيتصفح.»
+   - في `no-browse` وصّل للباحث بالنص ده في بطاقة التسليم (`next_agent_must`): «وضع من غير تصفح: ممنوع
+     أي حقيقة أو رقم أو رابط من غير ما صاحب القناة يديك الرابط أو النص.»
+   - لو الفتح فشل في موقع واحد بس، ده مش `no-browse`: الباحث يجرّب مصدر تاني ويكتب اللي حصل.
+
+بعد فحص التصفح، بوابتين:
 
 1. **الإعداد.** افتح `profile/voice.md`. لو فيه `{{` أو `TODO` أو `(مسودة)` كتير، قول للصاحب:
    «صوت القناة لسه مش متظبط، عشر دقايق في `skills/yt-setup/SKILL.md` وهنشتغل صح» — ومتخمّنش
@@ -33,6 +48,7 @@
 - الطلب: <كلام صاحب القناة زي ما هو>
 - الموضوع: <جملة واحدة>
 - الفورمات: long | short   (والافتراضي من voice.md)
+- وضع البحث: browse | no-browse   (نتيجة فحص التصفح، واللي جرّبته)
 - الزاوية: <إيه اللي الفيديو بيثبته أو بيكسره>
 - الجمهور: <من voice.md>
 - الطول المستهدف: <ثواني للشورت / دقايق للطويل>
@@ -82,6 +98,7 @@
 
 ## ٩. قبل ما تسلّم — شيك ليست
 
+- [ ] فحص التصفح اتعمل بفتح رابط فعلي، و«وضع البحث» مكتوب في البريف.
 - [ ] البريف مكتوب، وفيه الفورمات والزاوية والطول.
 - [ ] الحقائق عدّت `verifier`، والسكريبت عدّى `verifier` تاني.
 - [ ] مراجع الجودة قال PASS بدرجات، مفيش محور تحت ٧.
@@ -98,3 +115,8 @@ is set up and that `agents/memory.md` has no repeat of this topic, writes the br
 two rounds and takes the decision to the owner, and closes with the assembled block and one
 question. It never writes content, never publishes, and never asks the owner more than one question
 at a time.
+
+Capability check first: before the brief, the manager tests whether the running agent can really open a
+URL (open one page and read a sentence from it; a claim of being able to browse is not proof). If it
+cannot, the run goes into no-browse mode: the brief says so, the owner is told once, and the researcher
+may not produce any new fact, number or URL without a link or text supplied by the owner.
