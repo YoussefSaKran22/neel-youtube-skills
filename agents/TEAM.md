@@ -51,7 +51,7 @@
 | --- | --- | --- | --- | --- | --- |
 | ١ | البريف | `manager.md` | طلب صاحب القناة + `voice.md` + `memory.md` | brief: موضوع، فورمات، زاوية، المطلوب في الآخر | الإعداد متظبط، والموضوع مش مكرر |
 | ٢ | صيد الحقائق | `researcher.md` | البريف | ٣–٥ مرشحين، و١–٣ بطاقات حقيقة بمصادرها | مفيش حقيقة من غير رابط اتفتح |
-| ٣ | تدقيق الحقائق | `verifier.md` | بطاقات الحقائق | PASS، أو REJECT بأسباب مرقّمة | كل رقم وراه مصدر يطابقه |
+| ٣ | تدقيق الحقائق | `verifier.md` | بطاقات الحقائق | PASS، أو REJECT، أو NEEDS_DEEPER_SEARCH (رجوع للباحث، جولتين بالكتير) بأسباب مرقّمة | كل رقم وراه مصدر يطابقه |
 | ٤ | الهوك | `hook-writer.md` | الحقائق اللي عدّت | ٥ هوكات متقيّمين، واتنين مختارين | مفيش رقم في الهوك من غير مصدر |
 | ٥ | السكريبت | `script-writer.md` | الهوك المختار + الحقائق | سكريبت كامل بعلامات الإيقاع | مفيش حقيقة جديدة اتولدت في الكتابة |
 | ٦ | تدقيق السكريبت | `verifier.md` | السكريبت | PASS، أو REJECT: «الرقم ده مصدره فين؟» | كل ادعاء في السكريبت مقفول |
@@ -131,6 +131,36 @@ reread:                          # الملفات اللي الوكيل يرجع
 6. **الحقيقة المرفوضة متتناقشش.** لو المدقق رفض رقم، مفيش «بس أنا متأكد». يتشال، أو يتكتب بمصدر
    تاني، أو الجملة تتكتب من غيره.
 
+### حلقة البحث الأعمق (الباحث ↔ المدقق)
+
+المدقق عنده تلات أحكام للحقائق، مش اتنين:
+
+- **`PASS`**: الرقم مقفول بمصدر أصلي. كمّل.
+- **`NEEDS_DEEPER_SEARCH`**: الادعاء معقول وغالبًا ليه مصدر، بس المصدر ما اتفتحش أو ما اتقراش كامل
+  (الباحث وقف عند الملخص أو موقع بيلخّص). المدقق **مش بيشيل الحقيقة**: بيرجّعها للباحث بتعليمة
+  محددة فيها فين يدوّر (الورقة، الجدول، الشكل، النسخة المجانية).
+- **`REJECT` بكود `NO_SOURCE`**: اتدوّر صح ومش موجود فعلًا، أو خلصت جولتين بحث. وقتها بس بتتشال.
+
+```text
+الباحث ← المدقق ── PASS ──────────────→ الهوك
+              │
+              ├─ NEEDS_DEEPER_SEARCH (جولة ١) → الباحث يفتح المصدر الأصلي ويرجع → المدقق
+              ├─ NEEDS_DEEPER_SEARCH (جولة ٢) → الباحث يرجع تاني             → المدقق
+              └─ بعد الجولة ٢ لسه مش مقفول → REJECT / NO_SOURCE + ملاحظة بإيه اللي اتجرّب
+```
+
+**قواعد الحلقة:**
+
+1. **سقف جولتين بحث** لكل حقيقة. مفيش جولة تالتة. دي منفصلة عن سقف `revision: 3` بتاع الرجوع
+   العام في القسم ده.
+2. **كل جولة بتتسجّل** في ملف المهمة: التعليمة، واللي الباحث فتحه، والنتيجة. وتتنقل في بطاقة
+   التسليم (`revision` +١، و`next_agent_must` فيها فين يدوّر).
+3. **الباحث بيرجع بالمصدر الأصلي ومكان الرقم** (جدول/شكل/صفحة)، أو بشرح صريح لإيه اللي جرّبه.
+   أي رقم أو نسبة أو تاريخ أو اسم دراسة لازم من المصدر الأصلي مش من الملخص (`researcher.md`).
+4. **المصدر المدفوع** بيتكتب «مؤقت» وماينفعش يتعامل كحقيقة معتمدة (`verifier.md`).
+5. **الحقيقة اللي اترفضت بعد الجولتين** بتتشال أو الجملة تتكتب من غير الرقم، ومعاها ملاحظة
+   بإيه اللي اتجرّب، عشان ماحدش يعيد نفس البحث.
+
 ## ٦. الذاكرة المشتركة — `agents/memory.md`
 
 `memory.md` هي اللي بتمنع إن كل تشغيل يبدأ من الصفر، وإن نفس الحقيقة والهوك يتكرروا.
@@ -180,3 +210,10 @@ stops repeats, and the task file that keeps the whole run. One agent can play al
 order; several agents can run the parallel stages. Every stage has a written verdict - a source, a
 number, a score - and nothing leaves the team without the owner's one question: **Ship it, or
 change it?**
+
+Fact gate loop: the verifier can return PASS, REJECT, or NEEDS_DEEPER_SEARCH. NEEDS_DEEPER_SEARCH
+means the claim is plausible but its source was not opened and read in full; it goes back to the
+researcher with a specific instruction of where to look and is not dropped. NO_SOURCE (reject) is only
+for claims that were properly searched and are genuinely absent. Maximum two research rounds per fact,
+then reject with a note of what was tried. Numbers, percentages, dates and named studies must come
+from the primary source itself (tables, figures, results), not abstracts or summaries.

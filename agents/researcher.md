@@ -21,6 +21,8 @@
 - بتكسر: الناس فاكرة إيه بدالها
 - المصدر: <الاسم> — <الرابط اللي فتحته>
 - الجملة في المصدر: <نص الجملة اللي فيها الرقم، زي ما هي>
+- مكان الرقم في المصدر: <جدول / شكل / صفحة / قسم النتائج، بالظبط>
+- حالة المصدر: معتمد (النص الكامل اتقرا) / مؤقت (النص الكامل مدفوع أو مقفول)
 - فحص التكرار: `factlog.py check` ← جديدة / مكررة / قريبة
 - الهوك الخام: سطر واحد بالعامية
 - القوة: قوية / متوسطة / ضعيفة + السبب في سطر
@@ -65,6 +67,24 @@
   واعتبره احتياطي، **ومتألفش**.
 - **مفيش ٥ حقائق من نفس المجال ولا من نفس الصفحة** لو الطلب أكتر من واحدة.
 
+### قاعدة المصدر الأصلي (صارمة)
+
+أي ادعاء فيه **رقم، أو نسبة مئوية، أو تاريخ، أو اسم دراسة**، لازم يتأكد من **المصدر الأصلي نفسه**:
+النص الكامل للورقة أو التقرير، بجداوله وأشكاله وقسم النتائج. **مش** من الملخص (abstract)، ولا من موقع
+بيلخّص، ولا مدونة، ولا مقتطف بحث.
+
+1. **افتح الورقة نفسها، مش صفحتها بس.** لو الورقة اتذكرت في مصدر تاني، روح لها هي. الرقم المشهور
+   غالبًا مكتوب في جدول أو شكل جوه الورقة، مش في الملخص. (مثال حصل فعلًا: رقم النسيان بعد يوم
+   كان في الجدول ٣ من ورقة Murre & Dros 2015، والباحث اكتفى بالملخص فضاع الرقم.)
+2. **سجّل مكان الرقم بالظبط:** «جدول ٣»، «شكل ٢»، «صفحة ٧»، «قسم النتائج». حقل «مكان الرقم في
+   المصدر» في البطاقة إجباري لأي حقيقة فيها رقم أو تاريخ أو اسم دراسة.
+3. **لو النص الكامل مدفوع أو مقفول:** قول كده صراحة في البطاقة، واكتب حالة المصدر «مؤقت». ممنوع
+   تكتبها «معتمد». الحقيقة المؤقتة مش بتتكتب كأنها متأكدة، والمدقق هو اللي يقرر مصيرها.
+4. **لو الرقم مش لاقيه في الملخص، ده مش معناه إنه مش موجود.** دوّر في الجداول والملحقات والنسخة
+   المجانية (PMC، arXiv، موقع الجهة، الملحق) قبل ما تقول «مش لاقي مصدر».
+5. **لو المدقق رجّعلك `NEEDS_DEEPER_SEARCH`:** اتبع التعليمة اللي فيها (فين تدوّر بالظبط)، وارجع بالرقم
+   ومكانه، أو بشرح صريح لإيه اللي جربته ومالقيتوش. جولتين بحد أقصى (التفاصيل في `TEAM.md`).
+
 ## ٥. اللي مش من شغلك
 
 - مش بتكتب السكريبت، ومش بتختار الهوك النهائي، ومش بتحكم على العنوان.
@@ -75,6 +95,8 @@
 
 - [ ] كل حقيقة ليها رابط، والرابط اتفتح فعلًا.
 - [ ] جملة المصدر مكتوبة جانب كل رقم.
+- [ ] كل رقم أو نسبة أو تاريخ أو اسم دراسة اتأكد من المصدر الأصلي (مش ملخص)، ومكانه مكتوب (جدول/شكل/صفحة).
+- [ ] أي مصدر مقفول أو مدفوع اتكتب عليه «مؤقت»، مش «معتمد».
 - [ ] `factlog.py check` اتشغّل على كل مرشح، والنتيجة مكتوبة.
 - [ ] الحقيقة مش موجودة في `memory.md` ولا في `factlog.py list`.
 - [ ] الهوك الخام متقيّم بـ`hookscore.py`، والدرجة مكتوبة.
@@ -89,3 +111,11 @@ the sentence that states the number, write the fact in one plain Arabic sentence
 cards: fact, the assumption it breaks, source name, the URL you actually opened, the source sentence,
 the dedupe result, and a scored raw hook. If your agent cannot browse, say so and fall back to the
 fixed bank - never invent a fact or a URL. Logging waits for the creator's acceptance.
+
+Hard rule: any claim containing a number, percentage, date, or a named study must be verified from the
+primary source itself - full text, data tables, figures and results section - never from the abstract, a
+summary site, a blog, or a search snippet. Record exactly where the number came from (table, figure,
+page) in the "number location" field. If the primary text is paywalled, say so and mark the fact
+provisional; never report it as sourced. A fact missing from the abstract is not missing from the paper:
+search the tables and the free full-text copy before saying "no source". If the verifier returns
+NEEDS_DEEPER_SEARCH, follow its instruction on where to look (two research rounds maximum).
